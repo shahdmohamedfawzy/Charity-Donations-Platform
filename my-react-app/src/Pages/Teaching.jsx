@@ -1,8 +1,6 @@
-import React, { useState, useEffect } from "react";
-import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
+import React, { useState } from "react";
 import CardMedia from "@mui/material/CardMedia";
 import {
-  TextField,
   Card,
   CardContent,
   Typography,
@@ -12,11 +10,10 @@ import {
   DialogContent,
   DialogActions,
   DialogTitle,
-  Snackbar,
   Select,
   InputLabel,
   FormControl,
-  MenuItem
+  MenuItem,
 } from "@mui/material";
 import NoResultsGIF from "./Images/no-result.gif";
 import Giza1 from "./Images/Giza .png";
@@ -31,6 +28,7 @@ import CenterElhamd from "./Images/elhamd.jpeg";
 import Finoon from "./Images/FinoonCenter2.png";
 import EraaSoft from "./Images/EraaSoft.jpeg";
 import International from "./Images/InternationalHouseCairo.jpeg";
+import { Navbar } from "./Navbar";
 import "../App.css";
 const initialData = [
   {
@@ -102,7 +100,6 @@ const initialData = [
 ];
 
 export const Teaching = () => {
-  const [open, setOpen] = useState(false);
   const [openInfo, setOpenInfo] = useState(false);
   const [openLoc, setOpenLoc] = useState(false);
   const [studentNo, setStudentNo] = useState("");
@@ -110,17 +107,14 @@ export const Teaching = () => {
   const [subject, setSubject] = useState("");
   const [area, setArea] = useState("");
   const [govern, setGovern] = useState("");
-  const [dialogContent, setDialogContent] = useState("");
   const [dialogTitle, setDialogTitle] = useState("");
   const [PopOpen, setPopOpen] = useState(false);
-  const [val, setVal] = useState(1);
   const [filteredData, setFilteredData] = useState(initialData);
   const [LocationImage, setLocationImage] = useState("");
   const [filterSubject, setFilterSubject] = useState("");
   const [filterArea, setFilterArea] = useState("");
   const [filterGovern, setFilterGovern] = useState("");
   const handleOpen = () => {
-    setOpen(true);
     handlePopOpen();
   };
   const handleCloseInfo = () => {
@@ -156,7 +150,6 @@ export const Teaching = () => {
     setArea(area);
     setGovern(govern);
     setDialogTitle(`${content2} ${itemName}`);
-    setDialogContent(content1);
   };
   const handleFilter = () => {
     let newData = initialData;
@@ -183,6 +176,8 @@ export const Teaching = () => {
     setFilteredData(initialData);
   };
   return (
+    <div>
+    <Navbar/>
     <div style={{ display: "grid", gridTemplateColumns: "300px 1fr", gap: "20px" }}>
       <div>
         <Card sx={{ padding: 2 }}>
@@ -474,6 +469,7 @@ export const Teaching = () => {
         </Button>
       </DialogActions>
     </Dialog>
+    </div>
     </div>
   );
 };

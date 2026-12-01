@@ -22,7 +22,27 @@ import Pepper from './Images/coloredpepper.jpg';
 import Kiwi from './Images/kiwi.webp';
 import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs';
 import CardMedia from '@mui/material/CardMedia';
-import { TextField, Card,CardContent, Typography, Grid, Button, Dialog, DialogContent, DialogActions, DialogContentText, DialogTitle, Snackbar, InputAdornment, IconButton,Box,Slider, FormControl, InputLabel, Select, MenuItem, colors} from '@mui/material';
+import {
+  TextField,
+  Card,
+  CardContent,
+  Typography,
+  Grid,
+  Button,
+  Dialog,
+  DialogContent,
+  DialogActions,
+  DialogContentText,
+  DialogTitle,
+  InputAdornment,
+  IconButton,
+  Box,
+  Slider,
+  FormControl,
+  InputLabel,
+  Select,
+  MenuItem,
+} from '@mui/material';
 import SearchIcon from '@mui/icons-material/Search';
 import NoResultsGIF from './Images/no-result.gif';
 import { DemoContainer } from '@mui/x-date-pickers/internals/demo';
@@ -55,7 +75,6 @@ const initialData = [
     { id: 19, name: 'Blueberry muffins', category: 'Baked goods',quantity:'30 muffins',quantitydonated:'19',img:muffins },
     { id: 20, name: 'Colored Pepper', category: 'Vegetable',quantity:'30 KG',quantitydonated:'19',img:Pepper },
     { id: 21, name: 'Blueberry muffins', category: 'Fruit',quantity:'60 KG',quantitydonated:'29',img:Kiwi }];
-    const MAX = 100;
     const MIN = 0;
 export const Requestsoffood = () => {
     const [transportion, setTransportion] = React.useState('');
@@ -69,9 +88,6 @@ export const Requestsoffood = () => {
     const [quantityDonated, setQuantityDonated] = useState(1);
     const [quantity, setQuantity] = useState(1);
     const [itemQuantity, setItemQuantity] = useState('');
-    const [val, setVal] = useState(1);
-    const [isSubmitted, setIsSubmitted] = useState(false);
-    const [finalValueChange, setFinalValueChange] = useState(0);
     const [noResults, setNoResults] = useState(false);
     const [ChooseDateandTime, setChooseDateandTime] = useState(false);    
     const [ChooseTransportion, setChooseTransportion] = useState(false); 
@@ -122,7 +138,6 @@ export const Requestsoffood = () => {
                 seterrorTransportion(true);
             }
              else {
-                setIsSubmitted(true);
                 handlePopupOpen();
                 handleClose();
             }
@@ -136,17 +151,7 @@ export const Requestsoffood = () => {
             setPopOpen(false);
         };
     
-        const handleChange = () => {
-            handleFinalValueChange();
-        };
     
-        const handleFinalValueChange = () => {
-            if (isSubmitted) {
-                setFinalValueChange(quantityDonated + quantity);
-            } else {
-                setFinalValueChange(quantityDonated);
-            }
-        };
     
         const handleDecrement = () => {
             setErrorCont('');
@@ -222,7 +227,6 @@ export const Requestsoffood = () => {
                                             valueLabelFormat={(value) => `${value} ${itemQuantity.replace(/\d+/g, '')} already donated`}
                                             min={0}
                                             max={parseInt(item.quantity)}
-                                            onChange={handleChange}
                                             disabled
                                             sx={{
                                                 color: '#fd580b',
@@ -231,8 +235,8 @@ export const Requestsoffood = () => {
                                             }}
                                         />
                                         <Box sx={{ display: 'flex', justifyContent: 'space-between', alignContent: 'center' }}>
-                                            <Typography variant="body2" onClick={() => setVal(parseInt(item.quantitydonated))} sx={{ cursor: 'pointer' }}>{MIN}</Typography>
-                                            <Typography variant="body2" onClick={() => setVal(parseInt(item.quantitydonated))} sx={{ cursor: 'pointer' }}>{parseFloat(item.quantity)}{(item.quantity).replace(/\d+/g, '')}</Typography>
+                                            <Typography variant="body2" sx={{ cursor: 'pointer' }}>{MIN}</Typography>
+                                            <Typography variant="body2" sx={{ cursor: 'pointer' }}>{parseFloat(item.quantity)}{(item.quantity).replace(/\d+/g, '')}</Typography>
                                         </Box>
                                     </Box>
                                     <Button onClick={() => handleOpen('Please add the quantity you would like to donate:', 'Donation Process For', item.name, parseFloat(item.quantity), (item.quantity).replace(/S/g, ''), parseInt(item.quantitydonated))} variant='outlined' sx={{ borderRadius: '1rem', color: 'black', border: '1px solid black', '&:hover': { bgcolor: '#fd580b', color: 'white', border: '2px solid #fd580b' } }}>Donate</Button>

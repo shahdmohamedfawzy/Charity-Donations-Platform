@@ -10,35 +10,24 @@ import UploadButton from './UploadButton';
 import UploadLocation from './UploadLocation';
 import PopupTeach from './PopupTeach';
 import PopupDoc from './PopupDoc';
-import { makeStyles } from '@material-ui/core/styles';
 import Button from "@mui/material/Button";
-import { OutlinedInput } from '@mui/material';
 import { useNavigate } from 'react-router-dom';
 
 
-const useStyles = makeStyles((theme) => ({
-    root: {
-      
-      backgroundImage: `url(${process.env.PUBLIC_URL + './images/LandingImg.jpg'})`,
-      backgroundRepeat: 'no-repeat',
-      backgroundSize: 'cover',
+const rootStyle = {
+    backgroundImage: `url(${process.env.PUBLIC_URL}/images/LandingImg.jpg)`,
+    backgroundRepeat: 'no-repeat',
+    backgroundSize: 'cover',
     height: '800px',
-    backgroundsize: 'cover',
-    backgroundrepeat: 'no-repeat',
-    backgroundposition: 'center',
-    alignContent:'center'
-    // height: '100vh',
-    },
-    
-
-
-  }));
+    alignContent: 'center',
+};
 
 export const Login=()=> {
-    const classes = useStyles();
     const [isDonor, setIsDonor] = useState(false); // State to track donor registration
     const [isOrganization, setIsOrganization] = useState(false); // State to track organization registration
     const [volunteerRole, setVolunteerRole] = useState('regular'); // State to track selected volunteer role
+
+    const [loginError, setLoginError] = useState("");
 
     const navigate = useNavigate();
 
@@ -160,13 +149,17 @@ export const Login=()=> {
 
 
         }else if(em.trim()==="admin@gmail.com" && pas.trim()==="1"){
+            localStorage.setItem("userType","admin");
             navigate("/AdminLand");
 
 
         }else if(em.trim()==="org@gmail.com" && pas.trim()==="1"){
+            localStorage.setItem("userType","org");
             navigate("/OrgHome");
 
 
+        }else{
+            setLoginError("Incorrect email or password.");
         }
 
 
@@ -203,7 +196,7 @@ export const Login=()=> {
                 );
 
     return (
-        <div className={classes.root} id="header">
+        <div style={rootStyle} id="header">
         <div className='body'>
             <div className='BackImg' /> 
             <div className="container" id="container">
@@ -212,12 +205,6 @@ export const Login=()=> {
                         
                             <form>
                                 <h1>Create Account As Doner</h1>
-                                    {/* <div className="social-icons">
-                                    <a href="#" className='icon'><GoogleIcon /></a>
-                                    <a href="#" className='icon'><FacebookIcon /></a>
-                                    <a href="#" className='icon'><GitHubIcon /></a>
-                                    <a href="#" className='icon'><LinkedInIcon /></a>
-                                 </div> */}
                                 <span>or use your email for registration</span>
                                 <input type="text" placeholder="First Name" value={firstname} onChange={handlefirstnameChange}/>
                                 <input type="text" placeholder="Last Name" value={lastname} onChange={handlelastnameChange}/>
@@ -261,13 +248,6 @@ relevant initiatives, expanding our outreach and impact.
                     <div className="form-container sign-up">
                         <form>
                           <h1>Organization Account</h1>
-                             {/* <div className="social-icons">
-                            <a href="#" className='icon'><GoogleIcon /></a>
-                            <a href="#" className='icon'><FacebookIcon /></a>
-                            <a href="#" className='icon'><GitHubIcon /></a>
-                            <a href="#" className='icon'><LinkedInIcon /></a>
-                        </div> */}
-                            {/* <span>or use your email for registration</span> */}
                             <input type="text" placeholder="First Name" value={firstname} onChange={handlefirstnameChange}/>
                             <input type="text" placeholder="Last Name" value={lastname} onChange={handlelastnameChange}/>
                             <select type="gender" id="gender" placeholder="Gender"  value={gender} onChange={handlegenderChange}>
@@ -302,6 +282,7 @@ relevant initiatives, expanding our outreach and impact.
                      <span>or use your email password</span>
                      <input type="email" placeholder="Email"  value={email} onChange={handleemailChange} />
                     <input type="password" placeholder="Password" value={password} onChange={handlepasswordChange}/>
+                 {loginError && <p role="alert" style={{ color: "#c62828", margin: "8px 0 0" }}>{loginError}</p>}
                  <a href="#">Forget Your Password?</a>
                  <Button disabled={isButtonDisabled3} onClick={handleSignIn}>Sign In</Button>
                  </form>

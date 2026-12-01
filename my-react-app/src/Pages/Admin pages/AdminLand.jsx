@@ -1,10 +1,8 @@
 import React, { useState } from "react";
-import background from "./Images/backgroundImg.jpg";
 import ViewCarouselIcon from "@mui/icons-material/ViewCarousel";
 import ManageSearchIcon from "@mui/icons-material/ManageSearch";
 import AddToPhotosIcon from "@mui/icons-material/AddToPhotos";
 import { Link } from "react-router-dom";
-import{Navbar}from "../Navbar";
 import { NavbarAdmin } from "./NavbarAdmin";
 import "../../index.css";
 export const AdminLand = () => {
@@ -136,15 +134,15 @@ export const AdminLand = () => {
       <div className="home-buttons-container">
       <button className="button-slider" style={{ width: '60px', fontSize: '30px', marginRight: '15px' }} onClick={handlePrev}>{'<'}</button>
       <div className={`buttons-wrapper ${transitionDirection}`}   >
-      {buttons.slice(startIndex, startIndex + 3).map((button, index) => (
-                        // <Link to={button.link} style={{ marginRight: '15px' }}>
-                            <button key={index} className="home-button">
+      {buttons.slice(startIndex, startIndex + 3).map((button) => (
+                        <Link key={button.text} to={button.link} style={{ marginRight: '15px' }}>
+                            <button className="home-button">
                                 <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
                                     <div style={{ fontSize: '24px', marginBottom: '10px' }}>{button.icon}</div>
                                     <div>{button.text}</div>
                                 </div>
                             </button>
-                        // </Link>
+                        </Link>
                     ))}
         </div>
                     <button className="button-slider" style={{ width: '60px', fontSize: '30px', marginLeft: '15px' }} onClick={handleNext}>{'>'}</button>

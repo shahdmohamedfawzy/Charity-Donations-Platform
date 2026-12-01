@@ -4,10 +4,10 @@ import FilterPanel4 from '../../components/Home/FilterPanel4';
 import SearchBar4 from '../../components/Home/SearchBar4';
 import { initialDataApp } from '../../constants';
 import MedicalappCard from '../../components/Home/MedicalappCard'; // Import MedicalappCard
+import { Navbar } from '../Navbar';
 import { Grid } from '@mui/material'; // Import only necessary components
 
 import './styles.css';
-import ImagePopup from '../../components/common/ImagePopup'; 
 
 export const Medicalappointments = () => {
   const [selectedType, setSelectedType] = useState(null);
@@ -17,14 +17,10 @@ export const Medicalappointments = () => {
   const [list, setList] = useState(initialDataApp);
   const [resultsFound, setResultsFound] = useState(true);
   const [searchInput, setSearchInput] = useState('');
-  const [showImagePopup, setShowImagePopup] = useState(false);
 
-  const handleSelectType = (event, value) =>
-    !value ? null : setSelectedType(value);
-  const handleSelectRating = (event, value) =>
-    !value ? null : setSelectedRating(value);
-  const handleSelectOrg = (event, value) =>
-    !value ? null : setSelectedOrg(value);
+  const handleSelectType = (event, value) => setSelectedType(value);
+  const handleSelectRating = (event, value) => setSelectedRating(value);
+  const handleSelectOrg = (event, value) => setSelectedOrg(value);
 
   const applyFilters = () => {
     let updatedList = initialDataApp;
@@ -63,6 +59,8 @@ export const Medicalappointments = () => {
   }, [selectedRating, selectedType, selectedOrg,searchInput]);
 
   return (
+    <div>
+    <Navbar/>
     <div className='home'>
       <SearchBar4
         value={searchInput}
@@ -94,7 +92,7 @@ export const Medicalappointments = () => {
           )}
         </div>
       </div>
-      {showImagePopup && <ImagePopup handleClose={() => setShowImagePopup(false)} />}
+    </div>
     </div>
   );
 };

@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import CloudUploadIcon from "@mui/icons-material/CloudUpload";
 import { styled } from "@mui/material/styles";
 import Button from "@mui/material/Button";
@@ -25,6 +25,21 @@ const VisuallyHiddenInput = styled("input")({
 const PostForm = () => {
 
   const[popUp,setPopUp]=useState(false);
+  const [formError, setFormError] = useState("");
+  const formRef = useRef(null);
+
+  // Only the fields for the chosen category are visible, so only those are checked
+  const handlePost = () => {
+    const fields = [...formRef.current.querySelectorAll('input:not([type="file"]), select')];
+    const empty = fields.find((field) => field.offsetParent !== null && !field.value.trim());
+    if (empty) {
+      setFormError("Please fill in all the fields before posting.");
+      empty.focus();
+      return;
+    }
+    setFormError("");
+    setPopUp(true);
+  };
 
 
 
@@ -46,11 +61,7 @@ const PostForm = () => {
   const [book, setBook] = useState(false);
   const [supp, setSupp] = useState(false);
 
-  const [selectedOption, setSelectedOption] = useState("");
 
-  const handleOptionChange = (e) => {
-    setSelectedOption(e.target.value);
-  };
 
   function handleMed(e) {
     medDon = e.target.value;
@@ -148,7 +159,7 @@ const PostForm = () => {
   return (
     <div>      <Panel/>
     
-    <div className="container">
+    <div className="container" ref={formRef}>
       <div className="box">
         <label>Choose a category for your request</label>
         <select onChange={(e) => handleCategory(e)}>
@@ -168,7 +179,6 @@ const PostForm = () => {
         <div style={{ display: clothes ? "block" : "none" }}>
           <label> Clothes Type:</label>
           <select>
-            {/* onChange={(e) => handleTypeSelection(e)} */}
             <option value="" disabled selected>
               --Select Clothes Type--
             </option>
@@ -187,7 +197,6 @@ const PostForm = () => {
           <br />
           <label>Season :</label>
           <select>
-            {/* onChange={(e) => handleTypeSelection(e)} */}
             <option value="" disabled selected>
               --Select Season--
             </option>
@@ -211,7 +220,6 @@ const PostForm = () => {
 
           <label>Size:</label>
           <select>
-            {/* onChange={(e) => handleTypeSelection(e)} */}
             <option value="" disabled selected>
               --Select Size--
             </option>
@@ -227,7 +235,6 @@ const PostForm = () => {
           <br />
           <label>Age Range? :</label>
           <select>
-            {/* onChange={(e) => handleTypeSelection(e)} */}
             <option value="" disabled selected>
               --Select Age Range--
             </option>
@@ -240,7 +247,7 @@ const PostForm = () => {
           <br />
 
           <label>Material:</label>
-          <input type="number" placeholder="Enter Material" required />
+          <input type="text" placeholder="Enter Material" required />
           <br />
           <br />
           <label>Quantity:</label>
@@ -248,12 +255,10 @@ const PostForm = () => {
           <br />
           <br />
 
-          {/* <input type="number" id="height" className="diet-form-textBox" placeholder='Enter Your Height(cm)'  value={hh} onChange={(e) => handleH(e)} required/> */}
         </div>
         <div style={{ display: toys ? "block" : "none" }}>
           <label>Toy Category :</label>
           <select>
-            {/* onChange={(e) => handleTypeSelection(e)} */}
             <option value="" disabled selected>
               --Select Category--
             </option>
@@ -268,7 +273,6 @@ const PostForm = () => {
           <br />
           <label>Gender :</label>
           <select>
-            {/* onChange={(e) => handleTypeSelection(e)} */}
             <option value="" disabled selected>
               --Select Gender--
             </option>
@@ -306,7 +310,6 @@ const PostForm = () => {
         <div style={{ display: food ? "block" : "none" }}>
           <label>Food Type :</label>
           <select>
-            {/* onChange={(e) => handleTypeSelection(e)} */}
             <option value="" disabled selected>
               --Select Type--
             </option>
@@ -612,14 +615,12 @@ const PostForm = () => {
           <br />
         </div>
 
+        {formError && <p role="alert" style={{ color: "#c62828" }}>{formError}</p>}
         <button
           className="button-org"
           type="submit"
           style={{ display: category ? "block" : "none" }}
-          onClick={(e)=>{
-
-            setPopUp(true);
-          }}
+          onClick={handlePost}
         >
           Post
         </button>

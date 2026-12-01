@@ -18,12 +18,9 @@ export const RegisteredOrg = () => {
   const [resultsFound, setResultsFound] = useState(true);
   const [searchInput, setSearchInput] = useState('');
 
-  const handleSelectType = (event, value) =>
-    !value ? null : setSelectedType(value);
-  const handleSelectRating = (event, value) =>
-    !value ? null : setSelectedRating(value);
-  const handleSelectorgtype = (event, value) =>
-    !value ? null : setSelectedorgtype(value);
+  const handleSelectType = (event, value) => setSelectedType(value);
+  const handleSelectRating = (event, value) => setSelectedRating(value);
+  const handleSelectorgtype = (event, value) => setSelectedorgtype(value);
 
  
 

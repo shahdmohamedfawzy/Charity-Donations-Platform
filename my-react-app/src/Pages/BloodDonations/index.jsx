@@ -5,10 +5,9 @@ import SearchBar2 from '../../components/Home/SearchBar2';
 import { dataList2 } from '../../constants'; 
 import BloodCard from '../../components/Home/BloodCard'; 
 import { Navbar } from '../Navbar';
-import { Grid, Card, CardMedia, CardContent, Typography, Button, Dialog, DialogTitle, DialogContent, DialogContentText, DialogActions, Snackbar } from '@mui/material'; // assuming these are the relevant imports
+import { Grid } from '@mui/material'; // assuming these are the relevant imports
 
 import './styles.css';
-import ImagePopup from '../../components/common/ImagePopup'; // Import the ImagePopup component
 
 export const BloodDonations = () => {
   
@@ -18,12 +17,9 @@ export const BloodDonations = () => {
   const [list, setList] = useState(dataList2); // Use initialDataMedical instead of dataList
   const [resultsFound, setResultsFound] = useState(true);
   const [searchInput, setSearchInput] = useState('');
-  const [showImagePopup, setShowImagePopup] = useState(false);
 
-  const handleSelectType = (event, value) =>
-    !value ? null : setSelectedType(value);
-  const handleSelectRating = (event, value) =>
-    !value ? null : setSelectedRating(value);
+  const handleSelectType = (event, value) => setSelectedType(value);
+  const handleSelectRating = (event, value) => setSelectedRating(value);
 
 
   const applyFilters = () => {
@@ -94,7 +90,6 @@ export const BloodDonations = () => {
           )}
         </div>
       </div>
-      {showImagePopup && <ImagePopup handleClose={() => setShowImagePopup(false)} />}
     </div>
     </div>
   );

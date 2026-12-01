@@ -1,15 +1,13 @@
 import * as React from 'react';
-import { styled, alpha } from '@mui/material/styles';
+import { styled } from '@mui/material/styles';
 import AppBar from '@mui/material/AppBar';
 import Box from '@mui/material/Box';
 import Toolbar from '@mui/material/Toolbar';
 import IconButton from '@mui/material/IconButton';
 import Typography from '@mui/material/Typography';
-import InputBase from '@mui/material/InputBase';
 import Badge from '@mui/material/Badge';
 import MenuItem from '@mui/material/MenuItem';
 import Menu from '@mui/material/Menu';
-import MenuIcon from '@mui/icons-material/Menu';
 import AccountCircle from '@mui/icons-material/AccountCircle';
 import MailIcon from '@mui/icons-material/Mail';
 import NotificationsIcon from '@mui/icons-material/Notifications';
@@ -19,7 +17,7 @@ import { useNavigate } from 'react-router-dom';
 import {MailBox} from './Mailbox' ;
 import {NotificationBox} from './NotificationBox';
 import {MenuBar} from './MenuBar';
-//import { Link } from 'react-router-dom';
+import { getHomePath, getProfilePath, logOut } from '../session';
 // Define styles for the popover content
 const PopoverContent = styled('div')(({ theme }) => ({
   padding: theme.spacing(2),
@@ -32,29 +30,6 @@ export const Navbar=()=> {
   const [notificationAnchorEl, setNotificationAnchorEl] = React.useState(null); // Anchor for the notification icon popover
   const navigate = useNavigate(); // Initialize navigate function
 
-
-  const handleClick = (text) => {
-    // localStorage.setItem("userType","regular ");
-    let userType =localStorage.getItem("userType");
-    if (text === 'Home') {
-      if(userType == 'regular'){
-      navigate('/landpageDonor');
-      }
-      else if(userType == 'teacher'){
-        navigate('/landpageteacher');
-        }
-        else{
-          navigate('/landpagedoctor');
-          }
-    }
-  }
-  const handleNavigateToLogout = () => {
-    //navigate('./Profile'); // Navigate to the login page
-  };
-
-  const handleNavigateToMyAccount = () => {
-   // navigate('./Profile'); // Navigate to the myAccount page
-  };
 
   const isMenuOpen = Boolean(anchorEl);
   const isMobileMenuOpen = Boolean(mobileMoreAnchorEl);
@@ -111,8 +86,8 @@ export const Navbar=()=> {
       open={isMenuOpen}
       onClose={handleMenuClose}
     >
-      <MenuItem >My account</MenuItem>
-      {/* <MenuItem onClick={() => { navigate("/Profile") }}>Log out</MenuItem> */}
+      <MenuItem onClick={() => { handleMenuClose(); navigate(getProfilePath()); }}>My account</MenuItem>
+      <MenuItem onClick={() => { logOut(); navigate("/"); }}>Log out</MenuItem>
     </Menu>
   );
 
@@ -182,7 +157,7 @@ export const Navbar=()=> {
             Charity Catalyst
           </Typography>
           <Box sx={{ flexGrow: 1 }} />
-          <button onClick={() => handleClick('Home')}className= "button-org" style={{marginLeft:'10px',width:'60px'}} >Home </button>
+          <button onClick={() => navigate(getHomePath())} className= "button-org" style={{marginLeft:'10px',width:'60px'}} >Home </button>
 
           <Box sx={{ display: { xs: 'none', md: 'flex' } }}>
             <IconButton

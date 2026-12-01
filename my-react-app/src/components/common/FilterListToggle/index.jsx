@@ -1,86 +1,55 @@
-import React, { useState } from 'react';
-import ToggleButton from '@material-ui/lab/ToggleButton';
-import ToggleButtonGroup from '@material-ui/lab/ToggleButtonGroup';
-import { makeStyles } from '@material-ui/core/styles';
-import Button from '@material-ui/core/Button';
+import React from 'react';
+import { Button, ToggleButton, ToggleButtonGroup } from '@mui/material';
 
-const useStyles = makeStyles({
-  root: {
-    width: '100%',
-    marginBottom: '8px',
-  },
-  toggle: {
-    fontFamily: `'Raleway', sans-serif`,
-    fontSize: '.8rem',
-    border: '1px solid rgba(0, 0, 0, 0.12)',
-    borderRadius: '10px',
-    color: '#fff',
-    margin: '8px 0',
-    '&.Mui-selected': {
-      borderRadius: '10px',
-      background: '#fd580b',
-      color: '#fff',
-    },
-    '&.MuiToggleButton-root': {
-      color: '#000',
-      '&:hover': {
-        background: '#fd580b',
-        color: '#fff',
-      },
-    },
-  },
-  resetButton: {
-    textTransform: 'none',
-    backgroundColor: 'white', // Set background color to white
-    color: 'black', // Set text color to black
-    borderRadius: '10px',
-    border: '1px solid rgba(0, 0, 0, 0.12)',
-    '&:hover': {
-      backgroundColor: '#fd580b', // Change background color to orange on hover
-      color: '#fff', // Change text color to white on hover
-    },
-  },
-});
+const orange = { background: '#fd580b', color: '#fff' };
+const border = '1px solid rgba(0, 0, 0, 0.12)';
 
-const FilterListToggle = ({ options, selectToggle }) => {
-  const classes = useStyles();
-  const [value, setValue] = useState(null);
-
-  const handleToggle = (event, newValue) => {
-    if (newValue === null || newValue !== value) {
-      setValue(newValue);
-      selectToggle(event, newValue);
-    } else {
-      setValue(null);
-      selectToggle(event, null);
-    }
-  };
-
-  const handleReset = () => {
-    setValue(null);
-    selectToggle(null);
-  };
-
-  return (
-    <div>
-      <ToggleButtonGroup
-        value={value}
-        onChange={handleToggle}
-        exclusive
-        className={classes.root}
-        orientation="vertical"
-      >
-        {options.map(({ label, id, value }) => (
-          <ToggleButton className={classes.toggle} key={id} value={value}>
-            {label}
-          </ToggleButton>
-        ))}
-      </ToggleButtonGroup>
-      <Button className={classes.resetButton} onClick={handleReset}>
-        Reset
-      </Button>
-    </div>
-  );
+const toggleStyle = {
+  fontFamily: "'Raleway', sans-serif",
+  fontSize: '.8rem',
+  border,
+  color: '#000',
+  '&:hover': orange,
+  '&.Mui-selected, &.Mui-selected:hover': { ...orange, borderRadius: '10px' },
 };
+
+const groupStyle = {
+  width: '100%',
+  marginBottom: '8px',
+  '& .MuiToggleButton-root': { margin: '-1px 0 8px', borderTop: border },
+  '& .MuiToggleButton-root:first-of-type': { marginTop: '8px', borderRadius: '10px 10px 0 0' },
+  '& .MuiToggleButton-root:last-of-type': { borderRadius: '0 0 10px 10px' },
+};
+
+const resetStyle = {
+  textTransform: 'none',
+  backgroundColor: 'white',
+  color: 'black',
+  borderRadius: '10px',
+  border,
+  '&:hover': { backgroundColor: '#fd580b', color: '#fff' },
+};
+
+// Calls selectToggle(event, value); value is null when the filter is cleared.
+const FilterListToggle = ({ options, value = null, selectToggle }) => (
+  <div>
+    <ToggleButtonGroup
+      value={value}
+      onChange={selectToggle}
+      exclusive
+      orientation="vertical"
+      sx={groupStyle}
+    >
+      {options.map(({ label, id, value: optionValue }) => (
+        <ToggleButton sx={toggleStyle} key={id} value={optionValue}>
+          {label}
+        </ToggleButton>
+      ))}
+    </ToggleButtonGroup>
+    <Button sx={resetStyle} onClick={(event) => selectToggle(event, null)}>
+      Reset
+    </Button>
+  </div>
+);
 
 export default FilterListToggle;

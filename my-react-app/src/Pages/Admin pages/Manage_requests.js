@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 
 import CardMedia from "@mui/material/CardMedia";
 import { Card, CardContent, Grid, Dialog, DialogContent } from "@mui/material";
@@ -207,8 +207,6 @@ export const Manage_requests = () => {
   const [clothesAgeRange, setClothesAgeRange] = useState("");
   const [clothesMaterial, setClothesMaterial] = useState("");
   const [clothesQuantity, setClothesQuantity] = useState("");
-  // Assuming shirt is an imported image
-  const [clothesPicture, setClothesPicture] = useState("");
 
   // Toys category states
   const [toyCategory, setToyCategory] = useState("");
@@ -216,23 +214,16 @@ export const Manage_requests = () => {
   const [toyAge, setToyAge] = useState("");
   const [toyQuantity, setToyQuantity] = useState("");
 
-  // Assuming bmw is an imported image
-  const [toyPicture, setToyPicture] = useState("");
 
   // Food category states
   const [foodType, setFoodType] = useState("");
   const [foodItem, setFoodItem] = useState("");
   const [foodQuantity, setFoodQuantity] = useState("");
-  // Assuming bread is an imported image
-  const [foodPicture, setFoodPicture] = useState("");
 
   // Medication category states
-  const [medicationType, setMedicationType] = useState("");
   const [medicationUse, setMedicationUse] = useState("");
   const [medicationName, setMedicationName] = useState("");
   const [medicationQuantity, setMedicationQuantity] = useState("");
-  // Assuming mal is an imported image
-  const [medicationPicture, setMedicationPicture] = useState("");
 
   // Books category states
   const [bookTitle, setBookTitle] = useState("");
@@ -241,23 +232,12 @@ export const Manage_requests = () => {
   const [bookEdition, setBookEdition] = useState("");
   const [bookSummary, setBookSummary] = useState("");
   const [bookQuantity, setBookQuantity] = useState("");
-  // Assuming book is an imported image
-  const [bookPicture, setBookPicture] = useState("");
 
   // Medical Equipment category states
-  const [equipmentType, setEquipmentType] = useState("");
   const [equipmentUse, setEquipmentUse] = useState("");
   const [equipmentName, setEquipmentName] = useState("");
   const [equipmentQuantity, setEquipmentQuantity] = useState("");
-  // Assuming syr is an imported image
-  const [equipmentPicture, setEquipmentPicture] = useState("");
 
-  // Sports Toys category states
-  const [sportsToyCategory, setSportsToyCategory] = useState("");
-  const [sportsToyGender, setSportsToyGender] = useState("");
-  const [sportsToyAge, setSportsToyAge] = useState("");
-  // Assuming football is an imported image
-  const [sportsToyPicture, setSportsToyPicture] = useState("");
 
   // Blood Donation category states
   const [bloodDonationName, setBloodDonationName] = useState("");
@@ -286,14 +266,12 @@ export const Manage_requests = () => {
   const [showSchoolStationery, setShowSchoolStationery] = useState(false);
   const [stationeryTitle, setStationeryTitle] = useState(false);
   const [stationeryQuantity, setStationeryQuantity] = useState(false);
-  const [stationeryPicture, setStationeryPicture] = useState(false);
 
   //Medical Appointmnts
   const [showMedicalAppointments, setshowMedicalAppointments] = useState(false);
   const [appointmenttype, setAppointmenttype] = useState(false);
   const [appointmentname, setAppointmentname] = useState(false);
   const [appointmentquantity, setAppointmentquantity] = useState(false);
-  const [appointmentPicture, setAppointmentPicture] = useState(false);
 
   function handleOpen(item) {
     setShowClothes(false);
@@ -310,12 +288,10 @@ export const Manage_requests = () => {
     // Reset all states to their initial values
     setStationeryTitle("");
     setStationeryQuantity("");
-    setStationeryPicture("");
 
     setAppointmenttype("");
     setAppointmentname("");
     setAppointmentquantity("");
-    setAppointmentPicture("");
 
     setClothesType("");
     setClothesSeason("");
@@ -324,24 +300,19 @@ export const Manage_requests = () => {
     setClothesAgeRange("");
     setClothesMaterial("");
     setClothesQuantity("");
-    setClothesPicture("");
 
     setToyCategory("");
     setToyGender("");
     setToyAge("");
     setToyQuantity("");
-    setToyPicture("");
 
     setFoodType("");
     setFoodItem("");
     setFoodQuantity("");
-    setFoodPicture("");
 
-    setMedicationType("");
     setMedicationUse("");
     setMedicationName("");
     setMedicationQuantity("");
-    setMedicationPicture("");
 
     setBookTitle("");
     setBookAuthor("");
@@ -349,18 +320,11 @@ export const Manage_requests = () => {
     setBookEdition("");
     setBookSummary("");
     setBookQuantity("");
-    setBookPicture("");
 
-    setEquipmentType("");
     setEquipmentUse("");
     setEquipmentName("");
     setEquipmentQuantity("");
-    setEquipmentPicture("");
 
-    setSportsToyCategory("");
-    setSportsToyGender("");
-    setSportsToyAge("");
-    setSportsToyPicture("");
 
     setBloodDonationName("");
     setBloodDonationType("");
@@ -388,14 +352,12 @@ export const Manage_requests = () => {
         setClothesAgeRange(item.ageRange);
         setClothesMaterial(item.material);
         setClothesQuantity(item.quantity);
-        setClothesPicture(item.picture);
         break;
       case "Toys":
         setShowToys(true);
         setToyCategory(item.ToyCategory);
         setToyGender(item.gender);
         setToyAge(item.age);
-        setToyPicture(item.picture);
         setToyQuantity(item.quantity);
         break;
       case "Food":
@@ -403,29 +365,23 @@ export const Manage_requests = () => {
         setFoodType(item.type);
         setFoodItem(item.item);
         setFoodQuantity(item.quantity);
-        setFoodPicture(item.picture);
         break;
       case "Medical":
         if (item.type === "Medications") {
           setShowMedication(true);
-          setMedicationType(item.type);
           setMedicationUse(item.use);
           setMedicationName(item.name);
           setMedicationQuantity(item.quantity);
-          setMedicationPicture(item.picture);
         } else if (item.type === "Medical Equipments") {
           setShowMedicalEquipment(true);
-          setEquipmentType(item.type);
           setEquipmentUse(item.use);
           setEquipmentName(item.name);
           setEquipmentQuantity(item.quantity);
-          setEquipmentPicture(item.picture);
         } else if (item.name === "Medical Appointments") {
           setshowMedicalAppointments(true);
           setAppointmenttype(item.type);
           setAppointmentname(item.name);
           setAppointmentquantity(item.quantity);
-          setAppointmentPicture(item.picture);
         }
         break;
 
@@ -438,7 +394,6 @@ export const Manage_requests = () => {
           setBookEdition(item.edition);
           setBookSummary(item.summary);
           setBookQuantity(item.quantity);
-          setBookPicture(item.picture);
         } else if (item.SchoolCategory === "Session") {
           setShowSchoolSession(true);
           setSessionSubject(item.subj);
@@ -450,7 +405,6 @@ export const Manage_requests = () => {
           setShowSchoolStationery(true);
           setStationeryTitle(item.title);
           setStationeryQuantity(item.quantity);
-          setStationeryPicture(item.picture);
         }
         break;
       case "Blood Donation":
@@ -829,10 +783,6 @@ export const Manage_requests = () => {
             </div>
           )}
 
-          {/* {item.category === 'School' && item.SchoolCategory ==='Supplies' && (
-                                                          <div>
-                                                          </div>
-                                                      )} */}
           {showBloodDonation && (
             <div>
               <label>Category : Blood</label>

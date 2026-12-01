@@ -1,6 +1,26 @@
 import React, { useState,useEffect } from 'react';
 import CardMedia from '@mui/material/CardMedia';
-import { TextField, Card,CardContent, Typography, Grid, Button, Dialog, DialogContent, DialogActions, DialogContentText, DialogTitle, Snackbar, InputAdornment, IconButton,Box,Slider,FormControl, InputLabel, Select, MenuItem,colors} from '@mui/material';
+import {
+  TextField,
+  Card,
+  CardContent,
+  Typography,
+  Grid,
+  Button,
+  Dialog,
+  DialogContent,
+  DialogActions,
+  DialogContentText,
+  DialogTitle,
+  InputAdornment,
+  IconButton,
+  Box,
+  Slider,
+  FormControl,
+  InputLabel,
+  Select,
+  MenuItem,
+} from '@mui/material';
 import SearchIcon from '@mui/icons-material/Search';
 import Pens from './Images/pens.webp';
 import notebook from './Images/notebook1.jpg';
@@ -57,9 +77,6 @@ export const RequestsofSchoolsupplies = () => {
     const [AuthorCont, setAuthorCont] = useState('');
     const [EditionCont, setEditionCont] = useState('');
     const [SummaryCont, setSummaryCont] = useState('');
-    const [val, setVal] = useState(1);
-    const [isSubmitted, setIsSubmitted] = useState(false);
-    const [finalValueChange, setFinalValueChange] = useState(0);
     const [noResults, setNoResults] = useState(false);
     const [ChooseDateandTime, setChooseDateandTime] = useState(false);    
     const [ChooseTransportion, setChooseTransportion] = useState(false); 
@@ -124,7 +141,6 @@ export const RequestsofSchoolsupplies = () => {
             seterrorTransportion(true);
         }
          else {
-            setIsSubmitted(true);
             handlePopupOpen();
             handleClose();
         }
@@ -138,17 +154,7 @@ export const RequestsofSchoolsupplies = () => {
         setPopOpen(false);
     };
 
-    const handleChange = () => {
-        handleFinalValueChange();
-    };
 
-    const handleFinalValueChange = () => {
-        if (isSubmitted) {
-            setFinalValueChange(quantityDonated + quantity);
-        } else {
-            setFinalValueChange(quantityDonated);
-        }
-    };
 
     const handleDecrement = () => {
         setErrorCont('');
@@ -246,7 +252,6 @@ export const RequestsofSchoolsupplies = () => {
                                         valueLabelFormat={(value) => `${value} ${itemQuantity.replace(/\d+/g, '')} already donated`}
                                         min={0}
                                         max={parseInt(book.quantity)}
-                                        onChange={handleChange}
                                         disabled
                                         sx={{
                                             color: '#fd580b',
@@ -261,14 +266,12 @@ export const RequestsofSchoolsupplies = () => {
                                     <Box sx={{ display: 'flex', justifyContent: 'space-between', alignContent: 'center' }}>
                                         <Typography
                                             variant="body2"
-                                            onClick={() => setVal(parseInt(book.quantitydonated))}
                                             sx={{ cursor: 'pointer' }}
                                         >
                                             {MIN}
                                         </Typography>
                                         <Typography
                                             variant="body2"
-                                            onClick={() => setVal(parseInt(book.quantitydonated))}
                                             sx={{ cursor: 'pointer' }}
                                         >
                                             {parseFloat(book.quantity)}{(book.quantity).replace(/\d+/g, '')}
@@ -496,7 +499,6 @@ export const RequestsofSchoolsupplies = () => {
                                         valueLabelFormat={(value) => `${value} ${itemQuantity.replace(/\d+/g, '')} already donated`}
                                         min={0}
                                         max={parseInt(stationery.quantity)}
-                                        onChange={handleChange}
                                         disabled
                                         sx={{
                                             color: '#fd580b',
@@ -511,14 +513,12 @@ export const RequestsofSchoolsupplies = () => {
                                     <Box sx={{ display: 'flex', justifyContent: 'space-between', alignContent: 'center' }}>
                                         <Typography
                                                 variant="body2"
-                                                onClick={() => setVal(parseInt(stationery.quantitydonated))}
                                                 sx={{ cursor: 'pointer' }}
                                             >
                                                 {MIN}
                                             </Typography>
                                             <Typography
                                                 variant="body2"
-                                                onClick={() => setVal(parseInt(stationery.quantitydonated))}
                                                 sx={{ cursor: 'pointer' }}
                                             >
                                                 {parseFloat(stationery.quantity)}{(stationery.quantity).replace(/\d+/g, '')}
@@ -538,145 +538,6 @@ export const RequestsofSchoolsupplies = () => {
                     </Grid>
                 ))}
             </Grid>
-            <Dialog open={open}  fullWidth maxWidth="md">
-                <DialogTitle>{dialogTitle}</DialogTitle>
-                    <DialogContent sx={{ display: 'flex', alignItems: 'center', marginRight: '16px' }}>
-                        <div sx={{ display: 'flex', alignItems: 'center' }}>
-                        <DemoContainer components={['DateTimePicker', 'DateTimePicker']}>
-                                        <DateTimePicker
-                                        slotProps={{
-                                            textField:({errorDate})=>({color:errorDate===true?'red':'warning'})
-                                        }}
-                                            label="Select pickup date and time"
-                                            viewRenderers={{
-                                                hours: renderTimeViewClock,
-                                                minutes: renderTimeViewClock,
-                                                seconds: renderTimeViewClock,
-                                            }}
-                                            onChange={() => {
-                                                setChooseDateandTime(true);
-                                                seterrorDate(false); // Set errorDate to false when date and time are selected
-                                            }}
-                                        />
-                                 {errorDate && <Typography variant="caption" color="error">You must choose a date and time</Typography>}
-                                        <FormControl fullWidth  color='warning'>
-                                            <InputLabel id="demo-simple-select-label">Choose  transportation type</InputLabel>
-                                            <Select
-                                                labelId="demo-simple-select-label"
-                                                id="demo-simple-select"
-                                                value={transportion}
-                                                onChange={(event) => {
-                                                    setTransportion(event.target.value);
-                                                    setChooseTransportion(true);
-                                                    seterrorTransportion(false);
-                                                }}
-                                            >
-                                                <MenuItem value="">Select Transportation</MenuItem>
-                                                <MenuItem value={10}>Truck</MenuItem>
-                                                <MenuItem value={20}>Car</MenuItem>
-                                                <MenuItem value={30}>Motorcycle</MenuItem>
-                                            </Select>
-                                            {errorTransportion && <Typography variant="caption" color="error">You must choose one from the list</Typography>}
-                                        </FormControl>
-                                    </DemoContainer>
-                            <Grid container spacing={1} alignItems="center" >
-                                <Grid item><DialogContentText sx={{ marginRight: '16px' }}>{dialogContent}</DialogContentText></Grid>
-                                    <Grid item>
-                                        <Button variant="contained"
-                                            sx={{
-                                                maxWidth: '15px',
-                                                minWidth: '15px',
-                                                borderRadius: '2px',
-                                                backgroundColor: '#fd580b',
-                                                color: 'white',
-                                                '&:hover': {
-                                                    backgroundColor: '#ff6e40',
-                                                }
-                                            }}
-                                            onClick={handleDecrement}>-</Button>
-                                    </Grid>
-                                    <Grid item>
-                                        <div sx={{ maxWidth: '20px', minWidth: '20px' }}>{quantity}</div>
-                                    </Grid>
-                                    <Grid item>
-                                        <Button variant="contained"
-                                            sx={{
-                                                maxWidth: '15px',
-                                                minWidth: '15px',
-                                                borderRadius: '2px',
-                                                backgroundColor: '#fd580b',
-                                                color: 'white',
-                                                '&:hover': {
-                                                    backgroundColor: '#ff6e40',
-                                                }
-                                            }}
-                                            onClick={handleIncrement}>+</Button>
-                                    </Grid>
-                                    {errorCont && <Typography variant="caption" color="error">{errorCont}</Typography>}
-
-                            </Grid>
-                            {<span>Quantity to be donate = {quantity}{itemQuantity.replace(/\d+/g, '')}</span>}
-                        </div>   
-                    </DialogContent>
-                <DialogActions>
-                    <form>
-                        <Button sx={{
-                                borderRadius: '2px',
-                                backgroundColor: '#fd580b',
-                                color: 'white',
-                                '&:hover': {
-                                    backgroundColor: '#ff6e40',
-                                }
-                            }} variant='contained' onClick={() => {
-                                handleSubmit();
-                            }}>
-                                Submit
-                        </Button>
-                    </form>
-                    <DialogActions>
-                            <Button sx={{borderRadius: '2px',
-                            backgroundColor: '#fd580b',
-                            color: 'white',
-                            '&:hover': {
-                                backgroundColor: '#ff6e40',
-                            }
-                            }}variant='contained' onClick={() => {handleClose();}}> Close</Button>
-                        </DialogActions> 
-                </DialogActions>
-            </Dialog>
-            <Dialog
-      open={PopOpen}
-      fullWidth
-      maxWidth="sm"
-      classes={{ paper: "custom-dialog" }}
-      className="dialog"
-    >
-      <DialogTitle>Donation Successful!!</DialogTitle>
-      <DialogContent>
-        <div className="image-container">
-          {/* Smaller Image */}
-          <img
-            src="/images/gif/Done2.gif"
-            alt="Image"
-            className="popup-image"
-          />
-          {/* Centered text */}
-          <div className="thank-you-text">
-            <strong>Thank You for your generous donation!!</strong>
-          </div>
-        </div>
-      </DialogContent>
-      <DialogActions>
-        {/* Close button with orange background and white font color */}
-        <Button
-          onClick={handlePopupClose}
-          variant="contained"
-          style={{ backgroundColor: "#fd580b", color: "white" }}
-        >
-          Close
-        </Button>
-      </DialogActions>
-    </Dialog>
             <div style={{ display: 'flex', justifyContent: 'center' }}>
             {noResults && <img src={NoResultsGIF} alt="No Results"style={{ width: '100%', maxWidth: '500px' }} />}            
             </div>

@@ -10,12 +10,10 @@ import {
   InputLabel,
   DialogTitle,
   DialogContent,
-  DialogContentText,
   DialogActions,
   Typography,
   FormControl,
   Button,
-  Grid,
 } from "@mui/material";
 import "./styles.css";
 import ImagePopup from "../ImagePopup"; // Import the ImagePopup component
@@ -27,8 +25,7 @@ const Trackpopup = ({ handleClose }) => {
   const [transportion, setTransportion] = useState("");
   const [errorTransportion, seterrorTransportion] = useState(false);
   const [showImagePopup, setShowImagePopup] = useState(false);
-  const [dialogTitle, setDialogTitle] = useState("");
-  const [dialogContent, setDialogContent] = useState(""); // State to control ImagePopup visibility
+  const [dialogTitle] = useState("");
 
   const handleSubmit = () => {
     if (!ChooseDateandTime) {

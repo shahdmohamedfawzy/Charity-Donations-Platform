@@ -21,7 +21,6 @@ import{Navbar}from "./Navbar";
 import stuffedtoy from "./Images/stuffedtoy.jpg";
 
 import {
-  TextField,
   Card,
   CardContent,
   Typography,
@@ -32,16 +31,12 @@ import {
   DialogActions,
   DialogContentText,
   DialogTitle,
-  Snackbar,
-  InputAdornment,
-  IconButton,
   Box,
   Slider,
   FormControl,
   InputLabel,
   Select,
   MenuItem,
-  colors,
 } from "@mui/material";
 export const initialDataToys = [
   {
@@ -185,7 +180,6 @@ export const RequestsofToys = () => {
   const [genderFilter, setGenderFilter] = useState("");
   const [categoryFilter, setCategoryFilter] = useState("");
   const [transportion, setTransportion] = React.useState("");
-  const [filter, setFilter] = useState("");
   const [filteredData, setFilteredData] = useState(initialDataToys);
   const [openToy, setopenToy] = useState(false);
   const [openToyInfo, setopenToyInfo] = useState(false);
@@ -196,10 +190,6 @@ export const RequestsofToys = () => {
   const [quantityDonated, setQuantityDonated] = useState(1);
   const [quantity, setQuantity] = useState(1);
   const [itemQuantity, setItemQuantity] = useState("");
-  const [val, setVal] = useState(1);
-  const [isSubmitted, setIsSubmitted] = useState(false);
-  const [finalValueChange, setFinalValueChange] = useState(0);
-  const [noResults, setNoResults] = useState(false);
   const [ChooseDateandTime, setChooseDateandTime] = useState(false);
   const [ChooseTransportion, setChooseTransportion] = useState(false);
   const [errorDate, seterrorDate] = useState(false);
@@ -211,30 +201,16 @@ export const RequestsofToys = () => {
   const [age, setage] = useState("");
   const [genderCont, setgenderCont] = useState("");
   const [gender, setgender] = useState("");
-  const [categoryCont, setcategoryCont] = useState("");
   const [category, setcategory] = useState("");
-  const [error, setError] = React.useState(false);
 
   const marks = [
     { value: MIN, label: "" },
     { value: MAX, label: "" },
   ];
   const handleChange = (event) => {
-    handleFinalValueChange();
     setTransportion(event.target.value);
-    setError(false);
   };
 
-  const handleFinalValueChange = () => {
-    if (isSubmitted) {
-      setFinalValueChange(quantityDonated + quantity);
-    } else {
-      setFinalValueChange(quantityDonated);
-    }
-  };
-  const handleFilterChange = (event) => {
-    setFilter(event.target.value);
-  };
   const handleOpenToy = (
     content1,
     content2,
@@ -275,7 +251,6 @@ export const RequestsofToys = () => {
     setageCont(ageCont);
     setgender(gender);
     setgenderCont(genderCont);
-    setcategoryCont(categoryCont);
     setcategory(category);
 
     setDialogContent(`${content2} ${Title}`);
@@ -293,7 +268,6 @@ export const RequestsofToys = () => {
     } else if (!ChooseTransportion) {
       seterrorTransportion(true);
     } else {
-      setIsSubmitted(true);
       handlePopupOpen();
       handleCloseToy();
     }
@@ -449,7 +423,6 @@ export const RequestsofToys = () => {
                       component="img"
                       height="140px"
                       image={toy.coverSrc}
-                      //style={{ objectFit: 'cover' }}
                       alt="Toy Image"
                     />
                     <CardContent>
@@ -496,18 +469,12 @@ export const RequestsofToys = () => {
                         >
                           <Typography
                             variant="body2"
-                            onClick={() =>
-                              setVal(parseInt(toy.quantitydonated))
-                            }
                             sx={{ cursor: "pointer" }}
                           >
                             {MIN}
                           </Typography>
                           <Typography
                             variant="body2"
-                            onClick={() =>
-                              setVal(parseInt(toy.quantitydonated))
-                            }
                             sx={{ cursor: "pointer" }}
                           >
                             {parseFloat(toy.quantity)}

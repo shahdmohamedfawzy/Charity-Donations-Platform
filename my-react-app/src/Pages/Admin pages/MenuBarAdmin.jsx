@@ -2,12 +2,6 @@ import React, { useState } from "react";
 import MenuIcon from '@mui/icons-material/Menu';
 import PersonRoundedIcon from '@mui/icons-material/PersonRounded';
 import { useNavigate} from 'react-router-dom';
-import {Account} from "./Account";
-import {Manage_requests} from "./Manage_requests";
-import {Pending_accounts} from "./Pending_accounts";
-import {Registered_users} from "./Registered_users";
-import { Button } from "@mui/material";
-import { Link } from "react-router-dom";
 export const MenuBarAdmin = () => {
     const [showMenu, setShowMenu] = useState(false);
     const navigate = useNavigate();

@@ -4,7 +4,7 @@ import FilterPanel from '../../components/Home/FilterPanel';
 import SearchBar from '../../components/Home/SearchBar';
 import { initialDataMedical } from '../../constants'; // Assuming this contains the initial data for medical items
 import MedicalCard from '../../components/Home/MedicalCard'; // Import the MedicalCard component
-import { Grid, Card, CardMedia, CardContent, Typography, Button, Dialog, DialogTitle, DialogContent, DialogContentText, DialogActions, Snackbar } from '@mui/material'; // assuming these are the relevant imports
+import { Grid } from '@mui/material'; // assuming these are the relevant imports
 import ImagePopup from '../../components/common/ImagePopup'; // Import the ImagePopup component
 import { Navbar } from '../Navbar';
 
@@ -14,27 +14,13 @@ export const MedicalSupplies = () => {
   
   const [selectedType, setSelectedType] = useState(null);
   const [selectedRating, setSelectedRating] = useState(null);
-  const [cuisines, setCuisines] = useState([
-    { id: 1, checked: false, label: 'Antipyretics' },
-    { id: 2, checked: false, label: 'Anticoagulant' },
-    { id: 3, checked: false, label: 'Antacids' },
-  ]);
   const [list, setList] = useState(initialDataMedical); // Use initialDataMedical instead of dataList
   const [resultsFound, setResultsFound] = useState(true);
   const [searchInput, setSearchInput] = useState('');
   const [showImagePopup, setShowImagePopup] = useState(false); // State to control the visibility of ImagePopup
 
-  const handleSelectType = (event, value) =>
-    !value ? null : setSelectedType(value);
-  const handleSelectRating = (event, value) =>
-    !value ? null : setSelectedRating(value);
-
-  const handleChangeChecked = (id) => {
-    const updatedCuisines = cuisines.map((item) =>
-      item.id === id ? { ...item, checked: !item.checked } : item
-    );
-    setCuisines(updatedCuisines);
-  };
+  const handleSelectType = (event, value) => setSelectedType(value);
+  const handleSelectRating = (event, value) => setSelectedRating(value);
 
   const applyFilters = () => {
     let updatedList = initialDataMedical; // Use initialDataMedical for filtering
@@ -52,17 +38,6 @@ export const MedicalSupplies = () => {
       );
     }
 
-    // Cuisine Filter
-    const cuisinesChecked = cuisines
-      .filter((item) => item.checked)
-      .map((item) => item.label.toLowerCase());
-
-    if (cuisinesChecked.length) {
-      updatedList = updatedList.filter((item) =>
-        cuisinesChecked.includes(item.cuisine)
-      );
-    }
-
     // Search Filter
     if (searchInput) {
       updatedList = updatedList.filter(
@@ -77,7 +52,7 @@ export const MedicalSupplies = () => {
 
   useEffect(() => {
     applyFilters();
-  }, [selectedRating, selectedType, cuisines, searchInput]);
+  }, [selectedRating, selectedType, searchInput]);
 
   const handleImagePopup = () => {
     setShowImagePopup(true);
@@ -99,8 +74,6 @@ export const MedicalSupplies = () => {
             selectedType={selectedType}
             selectedRating={selectedRating}
             selectRating={handleSelectRating}
-            cuisines={cuisines}
-            changeChecked={handleChangeChecked}
           />
         </div>
         {/* List & Empty View */}

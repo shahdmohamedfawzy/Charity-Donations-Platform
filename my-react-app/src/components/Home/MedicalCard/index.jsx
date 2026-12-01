@@ -14,30 +14,10 @@ import "./styles.css";
 
 const MedicalCard = ({ Med,handleImagePopup }) => {
   const [showQuantityPopup, setShowQuantityPopup] = useState(false); // State to control the visibility of QuantityPopup
-  const [transportion, setTransportion] = React.useState("");
-  const [showTransportation, setShowTransportation] = React.useState(false);
-  const [error, setError] = React.useState(false);
-  const [isSubmitted, setIsSubmitted] = useState(false);
-  const [finalValueChange, setFinalValueChange] = useState(0);
-  const [val, setVal] = useState(1);
-  const [quantity, setQuantity] = useState(1);
-  const [quantityDonated, setQuantityDonated] = useState(1);
   const handleButtonClick = () => {
     setShowQuantityPopup(true); // Function to open the QuantityPopup
   };
-  const handleChange = (event) => {
-    handleFinalValueChange();
-    setTransportion(event.target.value);
-    setError(false);
-  };
 
-  const handleFinalValueChange = () => {
-    if (isSubmitted) {
-      setFinalValueChange(quantityDonated + quantity);
-    } else {
-      setFinalValueChange(quantityDonated);
-    }
-  };
 
   const MIN = 0;
   const MAX = 100;
@@ -74,7 +54,6 @@ const MedicalCard = ({ Med,handleImagePopup }) => {
               valueLabelDisplay="on"
               valueLabelFormat={(value) => `${value}`}
               max={parseInt(Med.quantity)}
-              onChange={handleChange}
               disabled
               sx={{
                 color: "#fd580b",
@@ -95,14 +74,12 @@ const MedicalCard = ({ Med,handleImagePopup }) => {
             >
               <Typography
                 variant="body2"
-                onClick={() => setVal(parseInt(Med.quantitydonated))}
                 sx={{ cursor: "pointer" }}
               >
                 {MIN}
               </Typography>
               <Typography
                 variant="body2"
-                onClick={() => setVal(parseInt(Med.quantitydonated))}
                 sx={{ cursor: "pointer" }}
               >
                 <strong>Required No: </strong> {parseFloat(Med.quantity)}
@@ -122,11 +99,9 @@ const MedicalCard = ({ Med,handleImagePopup }) => {
           {showQuantityPopup && (
             <QuantityPopup
               handleClose={() => setShowQuantityPopup(false)} // Pass function to close QuantityPopup
-              handleQuantitySubmit={(quantity) => {
-                // handleQuantitySubmit function to handle submitted quantity
-                console.log("Submitted quantity:", quantity);
-                setShowQuantityPopup(false); // Close QuantityPopup after submission (you can handle submission logic here)
-              }}
+              itemName={Med.title}
+              maxQuantity={parseInt(Med.quantity)}
+              quantityDonated={parseInt(Med.quantitydonated)}
               handleImagePopup={handleImagePopup} // Pass handleImagePopup function to QuantityPopup
             />
           )}
