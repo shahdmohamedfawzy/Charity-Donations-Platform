@@ -1,5 +1,4 @@
 import React, { useEffect } from "react";
-// import Admintitle from "../Admintitle";
 import List from "@mui/material/List";
 import ListItem from "@mui/material/ListItem";
 import ListItemText from "@mui/material/ListItemText";
@@ -80,7 +79,6 @@ export const Registered_users = () => {
       Totalrequests: "/  Total amount of donations:18",
       fieldOfWork: "Teacher",
       details: "Name: Ahmed Saleh<br/>Gender: Male<br/>Email: ahmed@gmail.com<br/>Job: Teacher",
-      coverSrc: "/static/images/avatar/${item.id}.jpg",
     },
     {
       id: 8,
@@ -88,7 +86,6 @@ export const Registered_users = () => {
       Totalrequests: "/  Total amount of donations:6",
       fieldOfWork: "Doctor",
       details: "Name: Khaled Amr<br/>Gender: Male<br/>Email: khaled@gmail.com<br/>Job: Doctor",
-      coverSrc: "/static/images/avatar/${item.id}.jpg",
     },
     {
       id: 9,
@@ -96,7 +93,6 @@ export const Registered_users = () => {
       Totalrequests: "/  Total amount of donations:10",
       fieldOfWork: "Doctor",
       details: "Name: Sarrah El Gazzar<br/>Gender: Female<br/>Email: sarrah@gmail.com<br/>Job: Doctor",
-      coverSrc: "/static/images/avatar/${item.id}.jpg",
     },
     {
       id: 10,
@@ -104,7 +100,6 @@ export const Registered_users = () => {
       Totalrequests: "/  Total amount of donations:1",
       fieldOfWork: "Doctor",
       details: "Name: Mohamed Walid<br/>Gender: Male<br/>Email: Mohamed@gmail.com<br/>Job: Doctor",
-      coverSrc: "/static/images/avatar/${item.id}.jpg",
     },
     {
       id: 11,
@@ -112,7 +107,6 @@ export const Registered_users = () => {
       Totalrequests: "/  Total amount of donations:10",
       fieldOfWork: "Doctor",
       details: "Name: Shahd Mohamed<br/>Gender: Female<br/>Email: shahd@gmail.com<br/>Job: Doctor",
-      coverSrc: "/static/images/avatar/${item.id}.jpg",
     },
     {
       id: 12,
@@ -120,7 +114,6 @@ export const Registered_users = () => {
       Totalrequests: "/  Total amount of donations:4",
       fieldOfWork: "Teacher",
       details: "Name: Ali Hani<br/>Gender: Male<br/>Email: ali@gmail.com<br/>Job: Teacher",
-      coverSrc: "/static/images/avatar/${item.id}.jpg",
     },
   ]);
 
@@ -130,7 +123,6 @@ export const Registered_users = () => {
   const [open2, setOpen2] = React.useState(false);
   const [selectedType, setSelectedType] = React.useState(null);
   const [list, setList] = React.useState(items);
-  const [resultsFound, setResultsFound] = React.useState(true);
 
   const handleSelectType = (type) => setSelectedType(type);
 
@@ -143,7 +135,6 @@ export const Registered_users = () => {
       );
     }
     setList(updatedList);
-    setResultsFound(updatedList.length > 0);
   };
 
   useEffect(() => {
@@ -183,7 +174,6 @@ export const Registered_users = () => {
                 },
                 height: "50px", // Adjust height
               }}
-              // style={{ maxWidth: "100px" }}
               onClick={() => handleSelectType(null)}
             >
               All
@@ -198,7 +188,6 @@ export const Registered_users = () => {
                 },
                 height: "50px", // Adjust height
               }}
-              // style={{ maxWidth: "100px" }}
               onClick={() => handleSelectType("Health")}
             >
               Health
@@ -213,7 +202,6 @@ export const Registered_users = () => {
                 },
                 height: "50px", // Adjust height
               }}
-              // style={{ maxWidth: "100px" }}
               onClick={() => handleSelectType("Blood")}
             >
               Blood
@@ -228,7 +216,6 @@ export const Registered_users = () => {
                 },
                 height: "50px", // Adjust height
               }}
-              // style={{ maxWidth: "100px" }}
               onClick={() => handleSelectType("Food")}
             >
               Food
@@ -243,7 +230,6 @@ export const Registered_users = () => {
                 },
                 height: "50px", // Adjust height
               }}
-              // style={{ maxWidth: "100px" }}
               onClick={() => handleSelectType("Orphan Care")}
             >
               Orphan Care
@@ -258,7 +244,6 @@ export const Registered_users = () => {
                 },
                 height: "50px", // Adjust height
               }}
-              // style={{ maxWidth: "100px" }}
               onClick={() => handleSelectType("Education")}
             >
               Education
@@ -273,7 +258,6 @@ export const Registered_users = () => {
                 },
                 height: "50px", // Adjust height
               }}
-              // style={{ maxWidth: "100px" }}
               onClick={() => handleSelectType("Teacher")}
             >
               Teachers
@@ -288,7 +272,6 @@ export const Registered_users = () => {
                 },
                 height: "50px", // Adjust height
               }}
-              // style={{ maxWidth: "100px" }}
               onClick={() => handleSelectType("Doctor")}
             >
               Doctors

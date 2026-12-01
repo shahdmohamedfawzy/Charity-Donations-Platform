@@ -1,5 +1,4 @@
 import React, { useState } from "react";
-import background from "./Images/backgroundImg.jpg";
 import ViewCarouselIcon from "@mui/icons-material/ViewCarousel";
 import ManageSearchIcon from "@mui/icons-material/ManageSearch";
 import AddToPhotosIcon from "@mui/icons-material/AddToPhotos";
@@ -8,26 +7,26 @@ import{Navbar}from "./Navbar";
 import "../index.css";
 export const LandpageTeacher= () => {
   const buttons = [
-    { icon: <AddToPhotosIcon sx={{ fontSize: 40 }} />, text: "View All Donation Requests" },
+    { icon: <AddToPhotosIcon sx={{ fontSize: 40 }} />, text: "View All Donation Requests", link: "/allrequests" },
     {
       icon: <ManageSearchIcon sx={{ fontSize: 40 }} />,
-      text: "Choose Donation Category",
+      text: "Choose Donation Category", link: "/category",
     },
     {
       icon: <ViewCarouselIcon sx={{ fontSize: 40 }} />,
-      text: "View Registered Organization",
+      text: "View Registered Organization", link: "/registeredOrg",
     },
     {
         icon: <ViewCarouselIcon sx={{ fontSize: 40 }} />,
-        text: "View Teaching Lessons Requests",
+        text: "View Teaching Lessons Requests", link: "/teaching",
       },
     {
         icon: <ViewCarouselIcon sx={{ fontSize: 40 }} />,
-        text: "Track Donation Orders",
+        text: "Track Donation Orders", link: "/tracking",
       },
       {
         icon: <ViewCarouselIcon sx={{ fontSize: 40 }} />,
-        text: "Manage Account",
+        text: "Manage Account", link: "/RegularProfile",
       },
   ];
   const [startIndex, setStartIndex] = useState(0);
@@ -138,15 +137,15 @@ export const LandpageTeacher= () => {
       <div className="home-buttons-container">
       <button className="button-slider" style={{ width: '60px', fontSize: '30px', marginRight: '15px' }} onClick={handlePrev}>{'<'}</button>
       <div className={`buttons-wrapper ${transitionDirection}`}   >
-      {buttons.slice(startIndex, startIndex + 3).map((button, index) => (
-                        // <Link to={button.link} style={{ marginRight: '15px' }}>
-                            <button key={index} className="home-button">
+      {buttons.slice(startIndex, startIndex + 3).map((button) => (
+                        <Link key={button.text} to={button.link} style={{ marginRight: '15px' }}>
+                            <button className="home-button">
                                 <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
                                     <div style={{ fontSize: '24px', marginBottom: '10px' }}>{button.icon}</div>
                                     <div>{button.text}</div>
                                 </div>
                             </button>
-                        // </Link>
+                        </Link>
                     ))}
         </div>
                     <button className="button-slider" style={{ width: '60px', fontSize: '30px', marginLeft: '15px' }} onClick={handleNext}>{'>'}</button>

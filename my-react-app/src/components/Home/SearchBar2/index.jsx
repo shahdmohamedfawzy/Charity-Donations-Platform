@@ -1,5 +1,5 @@
 import React from 'react';
-import SearchIcon from '@material-ui/icons/Search';
+import SearchIcon from '@mui/icons-material/Search';
 import './styles.css';
 
 const SearchBar2 = ({ value, changeInput }) => (

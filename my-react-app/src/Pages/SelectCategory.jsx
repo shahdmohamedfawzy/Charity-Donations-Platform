@@ -8,7 +8,7 @@ import SchoolSuppliesImage from './Images/schoolsuppliesdonation.png';
 import ToysImage from './Images/toysdonation.png';
 import { Navbar } from './Navbar';
 
-import { BrowserRouter as Router, Routes, Route, Link, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 
 const Item = styled(Paper)(({ theme }) => ({
   ...theme.typography.body2,
@@ -25,7 +25,6 @@ const Item = styled(Paper)(({ theme }) => ({
 }));
 
 const lightTheme = createTheme({ palette: { mode: 'light' } });
-const darkTheme = createTheme({ palette: { mode: 'dark' } });
 
 const images = {
   'Medical donations': MedicalImage,
@@ -37,7 +36,7 @@ const images = {
 };
 
 export const SelectCategory = () => {
-  const [boxTexts, setBoxTexts] = useState(['Medical donations', 'Blood donations', 'Food donations', 'Clothes donations', 'School supplies donations', 'Toys donations']);
+  const [boxTexts] = useState(['Medical donations', 'Blood donations', 'Food donations', 'Clothes donations', 'School supplies donations', 'Toys donations']);
   const [hoveredIndex, setHoveredIndex] = useState(null);
   const navigate = useNavigate();
 

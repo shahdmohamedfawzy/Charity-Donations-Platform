@@ -1,4 +1,3 @@
-// import Admintitle from "../Admintitle";
 import * as React from "react";
 import FormControl, { useFormControl } from "@mui/material/FormControl";
 import OutlinedInput from "@mui/material/OutlinedInput";
@@ -54,7 +53,6 @@ export const Account = () => {
     <div>
       <NavbarAdmin />
       <div>
-        {/* <Admintitle titleText="Account Settings" /> */}
         <div
           style={{
             display: "flex",

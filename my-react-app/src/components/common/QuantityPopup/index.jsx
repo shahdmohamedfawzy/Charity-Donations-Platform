@@ -20,19 +20,14 @@ import {
 } from "@mui/material";
 import "./styles.css";
 
-const QuantityPopup = ({ handleClose, handleQuantitySubmit, handleImagePopup }) => {
-  const [quantity, setQuantity] = useState(0);
+const QuantityPopup = ({ itemName, maxQuantity, quantityDonated, handleClose, handleImagePopup }) => {
+  const [quantity, setQuantity] = useState(1);
   const [errorCont, setErrorCont] = useState("");
-  const [maxQuantity, setMaxQuantitty] = useState(21);
-  const [quantityDonated, setQuantittyDonated] = useState(1);
   const [ChooseDateandTime, setChooseDateandTime] = useState(false);
   const [ChooseTransportion, setChooseTransportion] = useState(false);
   const [errorDate, seterrorDate] = useState(false);
   const [transportion, setTransportion] = useState("");
   const [errorTransportion, seterrorTransportion] = useState(false);
-  const [dialogTitle, setDialogTitle] = useState("");
-  const [dialogContent, setDialogContent] = useState("");
-  const [isSubmitted, setIsSubmitted] = useState(false);
 
   const handleDecrement = () => {
     setErrorCont("");
@@ -49,7 +44,7 @@ const QuantityPopup = ({ handleClose, handleQuantitySubmit, handleImagePopup }) 
 
   const handleIncrement = () => {
     setErrorCont("");
-    const newMaxQuantity = maxQuantity - parseInt(quantityDonated);
+    const newMaxQuantity = maxQuantity - quantityDonated;
     if (quantity < newMaxQuantity) {
       setQuantity((prevCount) => prevCount + 1);
     } else {
@@ -64,7 +59,6 @@ const QuantityPopup = ({ handleClose, handleQuantitySubmit, handleImagePopup }) 
     } else if (!ChooseTransportion) {
       seterrorTransportion(true);
     } else {
-      setIsSubmitted(true);
       handleImagePopup(); // Trigger the ImagePopup component
       handleClose();
     }
@@ -73,7 +67,7 @@ const QuantityPopup = ({ handleClose, handleQuantitySubmit, handleImagePopup }) 
   return (
     <LocalizationProvider dateAdapter={AdapterDayjs}>
       <Dialog open={true} fullWidth maxWidth="md" className="QuantityPopup">
-        <DialogTitle>{dialogTitle}</DialogTitle>
+        <DialogTitle>{`Donation Process for ${itemName}`}</DialogTitle>
         <DialogContent
           sx={{ display: "flex", alignItems: "center", marginRight: "16px" }}
         >
@@ -131,7 +125,7 @@ const QuantityPopup = ({ handleClose, handleQuantitySubmit, handleImagePopup }) 
             <Grid container spacing={1} alignItems="center">
               <Grid item>
                 <DialogContentText sx={{ marginRight: "16px" }}>
-                  {dialogContent}
+                  Please add the quantity you would like to donate:
                 </DialogContentText>
               </Grid>
               <Grid item>

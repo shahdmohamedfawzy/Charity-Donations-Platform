@@ -6,7 +6,6 @@ const ListItem3 = ({
 }) => {
   const [showImagePopup, setShowImagePopup] = useState(false);
   const [imageSrc, setImageSrc] = useState("");
-  const [reservedText, setReservedText] = useState("");
 
   const handleImagePopup = () => {
     setShowImagePopup(true);
@@ -27,8 +26,6 @@ const ListItem3 = ({
       default:
         setImageSrc("/images/default.jpg"); // Default image if title doesn't match any case
     }
-    // Clear reserved text
-    setReservedText("");
   };
 
   const handleCloseImagePopup = () => {
@@ -72,7 +69,6 @@ const ListItem3 = ({
             className={imageSrc.includes(".gif") ? "gif" : ""}
             style={{ height: "350px" }} // Adjust the height as needed
           />
-          {reservedText && <p>{reservedText}</p>} {/* Conditional rendering */}
           <button onClick={handleCloseImagePopup}>Close</button>
         </div>
       )}

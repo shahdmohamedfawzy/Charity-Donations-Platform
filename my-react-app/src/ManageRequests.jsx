@@ -1,33 +1,12 @@
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 import Panel from './AppBar';
 
-import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
 import CardMedia from "@mui/material/CardMedia";
-import {
-  TextField,
-  Card,
-  CardContent,
-  Typography,
-  Grid,
-  Button,
-  Dialog,
-  DialogContent,
-} from "@mui/material";
-import SearchIcon from "@mui/icons-material/Search";
-import { DemoContainer } from "@mui/x-date-pickers/internals/demo";
-import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
-import { DateTimePicker } from "@mui/x-date-pickers/DateTimePicker";
-import { renderTimeViewClock } from "@mui/x-date-pickers/timeViewRenderers";
+import { Card, CardContent, Grid, Dialog, DialogContent } from "@mui/material";
 import "./App.css";
 import bmw from "./Images/bmw.jpg";
-import book from "./Images/Book.jpeg";
-import syr from "./Images/Syringe.jpg";
-import mal from "./Images/maloox.jpg";
 import shirt from "./Images/shirt.jpg";
-import football from "./Images/football.jpg";
-import bread from "./Images/Bread.jpeg";
 import  Panadol from './Images/panadol.jpg';
-import medapp from './Images/MedApp.jpg';
 import Sama3a from './Images/sama3at2.jpg';
 import Pants from './Images/IMG10.jpg';
 import Session from './Images/Session.jpeg';
@@ -48,27 +27,11 @@ import EnglishBook from './Images/englishbook.png';
 
 
 //doctor details
-let fn="Khaled";
-let ln="Amr";
-let g="Male";
-let e="Khaled@Gmail.com";
-let numv="0123456789";
-let areav="tagmo3";
-let govv="Cairo";
-let addv="north 90,tagmo3,new cairo,cairo";
-let NumCases="5";
-let CAddress="north 90,tagmo3,new cairo,cairo";
-let CArea="Shrouk";
-let CGov="Cairo";
-let Docspecialty="Dentist";
-let Cgmv="googlemaps.com/resala";
 
 
 
 const ManageRequests = () => {
   const [open, setOpen] = useState(false);
-  const[dr,setdr]=useState(false);
-  const [t,setT]=useState(false);
  // Initialize initialData with your data
  const [initialData, setInitialData] = useState([
   {
@@ -243,6 +206,7 @@ const ManageRequests = () => {
     setInitialData(updatedData);
   }
 
+  const [openItemId, setOpenItemId] = useState(null);
   const [editButton, setEditButton] = useState(false);
   const [editClothes, setEditClothes] = useState(false);
   const [editToys, setEditToys] = useState(false);
@@ -270,30 +234,21 @@ const ManageRequests = () => {
   const [clothesAgeRange, setClothesAgeRange] = useState("");
   const [clothesMaterial, setClothesMaterial] = useState("");
   const [clothesQuantity, setClothesQuantity] = useState("");
-  // Assuming shirt is an imported image
-  const [clothesPicture, setClothesPicture] = useState("");
 
   // Toys category states
   const [toyCategory, setToyCategory] = useState("");
   const [toyGender, setToyGender] = useState("");
   const [toyAge, setToyAge] = useState("");
-  // Assuming bmw is an imported image
-  const [toyPicture, setToyPicture] = useState("");
 
   // Food category states
   const [foodType, setFoodType] = useState("");
   const [foodItem, setFoodItem] = useState("");
   const [foodQuantity, setFoodQuantity] = useState("");
-  // Assuming bread is an imported image
-  const [foodPicture, setFoodPicture] = useState("");
 
   // Medication category states
-  const [medicationType, setMedicationType] = useState("");
   const [medicationUse, setMedicationUse] = useState("");
   const [medicationName, setMedicationName] = useState("");
   const [medicationQuantity, setMedicationQuantity] = useState("");
-  // Assuming mal is an imported image
-  const [medicationPicture, setMedicationPicture] = useState("");
 
   // Books category states
   const [bookTitle, setBookTitle] = useState("");
@@ -302,19 +257,14 @@ const ManageRequests = () => {
   const [bookEdition, setBookEdition] = useState("");
   const [bookSummary, setBookSummary] = useState("");
   const [bookQuantity, setBookQuantity] = useState("");
-  // Assuming book is an imported image
-  const [bookPicture, setBookPicture] = useState("");
 
   const [supplyItem, setSupplyItem] = useState("");
   const [supplyQuantity, setSupplyQuantity] = useState("");
 
   // Medical Equipment category states
-  const [equipmentType, setEquipmentType] = useState("");
   const [equipmentUse, setEquipmentUse] = useState("");
   const [equipmentName, setEquipmentName] = useState("");
   const [equipmentQuantity, setEquipmentQuantity] = useState("");
-  // Assuming syr is an imported image
-  const [equipmentPicture, setEquipmentPicture] = useState("");
 
   //medical devices
   // Medical Devices category states
@@ -335,12 +285,6 @@ const ManageRequests = () => {
   const [appointmentAddress, setAppointmentAddress] = useState("");
   const [googleMapsLink, setGoogleMapsLink] = useState("");
 
-  // Sports Toys category states
-  const [sportsToyCategory, setSportsToyCategory] = useState("");
-  const [sportsToyGender, setSportsToyGender] = useState("");
-  const [sportsToyAge, setSportsToyAge] = useState("");
-  // Assuming football is an imported image
-  const [sportsToyPicture, setSportsToyPicture] = useState("");
   const [toyQuantity, setToyQuantity] = useState("");
 
   // Blood Donation category states
@@ -367,7 +311,43 @@ const ManageRequests = () => {
   const [showSchoolSession, setShowSchoolSession] = useState(false);
   const [showBloodDonation, setShowBloodDonation] = useState(false);
 
+  // The form values for whichever kind of post is open
+  function getEdits() {
+    if (showClothes)
+      return { type: clothesType, season: clothesSeason, gender: clothesGender, size: clothesSize, ageRange: clothesAgeRange, material: clothesMaterial, quantity: clothesQuantity };
+    if (showToys)
+      return { ToyCategory: toyCategory, gender: toyGender, age: toyAge, quantity: toyQuantity };
+    if (showFood)
+      return { type: foodType, item: foodItem, quantity: foodQuantity };
+    if (showMedication)
+      return { use: medicationUse, name: medicationName, quantity: medicationQuantity };
+    if (showBooks)
+      return { title: bookTitle, author: bookAuthor, language: bookLanguage, edition: bookEdition, summary: bookSummary, quantity: bookQuantity };
+    if (showMedicalEquipment)
+      return { use: equipmentUse, name: equipmentName, quantity: equipmentQuantity };
+    if (showSchoolSession)
+      return { subj: sessionSubject, area: sessionArea, gov: sessionGov, nStudents: sessionStudents, gmLink: sessionGmLink };
+    if (showBloodDonation)
+      return { name: bloodDonationName, type: bloodDonationType, hospital: bloodDonationHospital, area: bloodDonationArea, gov: bloodDonationGov, address: bloodDonationAddress };
+    if (showMedicalAppointments)
+      return { name: patientName, age: patientAge, gender: patientGender, weight: patientWeight, medicalSpecialty, caseDescription, area: appointmentArea, gov: appointmentGov, address: appointmentAddress, gmLink: googleMapsLink };
+    if (showSchoolSupplies)
+      return { title: supplyItem, quantity: supplyQuantity };
+    return {};
+  }
+
+  // Fields left blank keep their previous value
+  function handleSave() {
+    const edits = Object.fromEntries(
+      Object.entries(getEdits()).filter(([, value]) => String(value).trim() !== "")
+    );
+    const updated = { ...initialData.find((item) => item.id === openItemId), ...edits };
+    setInitialData(initialData.map((item) => (item.id === openItemId ? updated : item)));
+    handleOpen(updated);
+  }
+
   function handleOpen(item) {
+    setOpenItemId(item.id);
     setShowClothes(false);
     setShowFood(false);
     setShowToys(false);
@@ -376,6 +356,7 @@ const ManageRequests = () => {
     setShowMedicalEquipment(false);
     setShowSchoolSession(false);
     setShowBloodDonation(false);
+    setShowSchoolSupplies(false);
     setShowMedicalDevice(false);
     setShowMedicalAppointment(false);
 
@@ -392,14 +373,12 @@ const ManageRequests = () => {
         setClothesAgeRange(item.ageRange);
         setClothesMaterial(item.material);
         setClothesQuantity(item.quantity);
-        setClothesPicture(item.picture);
         break;
       case "Toys":
         setShowToys(true);
         setToyCategory(item.ToyCategory);
         setToyGender(item.gender);
         setToyAge(item.age);
-        setToyPicture(item.picture);
         setToyQuantity(item.quantity);
         break;
       case "Food":
@@ -407,23 +386,18 @@ const ManageRequests = () => {
         setFoodType(item.type);
         setFoodItem(item.item);
         setFoodQuantity(item.quantity);
-        setFoodPicture(item.picture);
         break;
       case "Medical":
         if (item.type === "Medication") {
           setShowMedication(true);
-          setMedicationType(item.type);
           setMedicationUse(item.use);
           setMedicationName(item.name);
           setMedicationQuantity(item.quantity);
-          setMedicationPicture(item.picture);
         } else if (item.type === "Equipment") {
           setShowMedicalEquipment(true);
-          setEquipmentType(item.type);
           setEquipmentUse(item.use);
           setEquipmentName(item.name);
           setEquipmentQuantity(item.quantity);
-          setEquipmentPicture(item.picture);
         } else if (item.type === "Appointment") {
           setShowMedicalAppointment(true);
           // Set state variables for medical appointment
@@ -449,7 +423,6 @@ const ManageRequests = () => {
           setBookEdition(item.edition);
           setBookSummary(item.summary);
           setBookQuantity(item.quantity);
-          setBookPicture(item.picture);
         } else if (item.SchoolCategory === "Session") {
           setShowSchoolSession(true);
           setSessionSubject(item.subj);
@@ -457,10 +430,10 @@ const ManageRequests = () => {
           setSessionGov(item.gov);
           setSessionStudents(item.nStudents);
           setSessionGmLink(item.gmLink);
-        } else if (item.SchoolCategory === "Supplies") {
+        } else if (item.SchoolCategory === "School supplies") {
           setShowSchoolSupplies(true);
           // Set state variables for school supplies
-          setSupplyItem(item.item);
+          setSupplyItem(item.title);
           setSupplyQuantity(item.quantity);
         }
         break;
@@ -817,7 +790,6 @@ const ManageRequests = () => {
                       setClothesGender(e.target.value);
                     }}
                   >
-                    {/* onChange={(e) => handleTypeSelection(e)} */}
                     <option value="" disabled selected>
                       {clothesGender}
                     </option>
@@ -833,7 +805,6 @@ const ManageRequests = () => {
                       setClothesSize(e.target.value);
                     }}
                   >
-                    {/* onChange={(e) => handleTypeSelection(e)} */}
                     <option value="" disabled selected>
                       {clothesSize}
                     </option>
@@ -853,7 +824,6 @@ const ManageRequests = () => {
                       setClothesAgeRange(e.target.value);
                     }}
                   >
-                    {/* onChange={(e) => handleTypeSelection(e)} */}
                     <option value="" disabled selected>
                       {clothesAgeRange}
                     </option>
@@ -867,7 +837,7 @@ const ManageRequests = () => {
 
                   <label>Material:</label>
                   <input
-                    type="number"
+                    type="text"
                     placeholder={clothesMaterial}
                     onChange={(e) => {
                       setClothesMaterial(e.target.value);
@@ -888,7 +858,6 @@ const ManageRequests = () => {
                   <br />
                   <br />
 
-                  {/* <input type="number" id="height" className="diet-form-textBox" placeholder='Enter Your Height(cm)'  value={hh} onChange={(e) => handleH(e)} required/> */}
                 </div>
               </div>
             ) : (
@@ -1717,6 +1686,8 @@ const ManageRequests = () => {
                 setEditSchoolSession(false);
                 setEditToys(false);
                 setEditMedicalAppointments(false);
+                setEditSchoolSupplies(false);
+                setEditMedicalDevices(false);
               }}
             >
               Close
@@ -1726,6 +1697,7 @@ const ManageRequests = () => {
               className="button-org"
               style={{ width: "100px", height: "40px", marginRight: "10px" }}
               onClick={() => {
+                if (editButton) handleSave();
                 setEditButton(!editButton);
                 if (showClothes) setEditClothes(!editClothes);
                 else if (showToys) setEditToys(!editToys);

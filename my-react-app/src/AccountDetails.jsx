@@ -578,16 +578,16 @@ const AccountDetails = () => {
                 <div style={{display: pass? 'block':"none", alignItems: 'center', marginBottom: '10px',marginTop:'50px' }}>
 
                     <div style={{width:'200px',marginLeft:'180px'}}>
-                        <input type='text' id="p1" placeholder='Enter old password'/>
-                        <input type='text' id="p2" placeholder='Enter new password'/>
-                        <input type='text' id="p3" placeholder='Confirm new password'/>
+                        <input type='password' id="p1" placeholder='Enter old password'/>
+                        <input type='password' id="p2" placeholder='Enter new password'/>
+                        <input type='password' id="p3" placeholder='Confirm new password'/>
 
                     </div>
                     <br/> <button className='button-org' style={{padding:'10px 10px',width:'50px'}} 
                     onClick={()=>{
                         const input = document.getElementById('p2');
                         const input2 = document.getElementById('p3');
-                        if (input.value.trim() == '' || input2.value.trim()== '' ) {
+                        if (document.getElementById('p1').value.trim() === '' || input.value.trim() === '' || input2.value.trim() === '') {
                             alert('Field cannot be empty!');
 
                             

@@ -18,7 +18,6 @@ import IceCap from './Images/IMG7.jpg';
 import { Navbar } from "./Navbar";
 
 import {
-  TextField,
   Card,
   CardContent,
   Typography,
@@ -29,16 +28,12 @@ import {
   DialogActions,
   DialogContentText,
   DialogTitle,
-  Snackbar,
-  InputAdornment,
-  IconButton,
   Box,
   Slider,
   FormControl,
   InputLabel,
   Select,
   MenuItem,
-  colors,
 } from "@mui/material";
 export const initialDataCloth = [
   {
@@ -157,7 +152,6 @@ export const RequestsofCloth = () => {
  const [genderFilter, setGenderFilter] = useState("");
   const [seasonFilter, setSeasonFilter] = useState("");
   const [transportion, setTransportion] = React.useState("");
-  const [filter, setFilter] = useState("");
   const [filteredData, setFilteredData] = useState(initialDataCloth);
   const [openCloth, setopenCloth] = useState(false);
   const [openClothInfo, setopenClothInfo] = useState(false);
@@ -168,10 +162,6 @@ export const RequestsofCloth = () => {
   const [quantityDonated, setQuantityDonated] = useState(1);
   const [quantity, setQuantity] = useState(1);
   const [itemQuantity, setItemQuantity] = useState("");
-  const [val, setVal] = useState(1);
-  const [isSubmitted, setIsSubmitted] = useState(false);
-  const [finalValueChange, setFinalValueChange] = useState(0);
-  const [noResults, setNoResults] = useState(false);
   const [ChooseDateandTime, setChooseDateandTime] = useState(false);
   const [ChooseTransportion, setChooseTransportion] = useState(false);
   const [errorDate, seterrorDate] = useState(false);
@@ -183,36 +173,17 @@ export const RequestsofCloth = () => {
   const [age, setage] = useState('');
   const [genderCont, setgenderCont] = useState('');
   const [gender, setgender] = useState('');
-  const [TypeseasonCont, setseasonCont] = useState('');
   const [season, setseason] = useState('');
-  const [TypematerialCont, setmaterialCont] = useState('');
   const [material, setmaterial] = useState('');
-  const [error, setError] = React.useState(false); 
 
   const marks = [
     { value: MIN, label: '' },
     { value: MAX, label: '' },
 ];
   const handleChange = (event) => {
-    handleFinalValueChange();
     setTransportion(event.target.value);
-    setError(false); 
 };
 
-const handleFinalValueChange = () => {
-    if (isSubmitted) {
-        setFinalValueChange(quantityDonated + quantity);
-    } else {
-        setFinalValueChange(quantityDonated);
-    }
-};
-  const handleFilterChange = (event) => {
-    setFilter(event.target.value);
-    const filtered = initialDataCloth.filter((item) =>
-      item.category.toLowerCase().includes(event.target.value.toLowerCase())
-    );
-    setFilteredData(filtered);
-  };
   const handleOpenCloth = (content1, content2, itemName, maxQuantity, itemQuantity, quantityDonated)=>{
     setDialogTitle(`${content2} ${itemName}`);
     setDialogContent(content1);
@@ -235,9 +206,7 @@ const handleOpenClothInfo=(content2,Title,typecont,ageCont,type,age,genderCont,g
     setageCont(ageCont);
     setgender(gender);
     setgenderCont(genderCont);
-    setmaterialCont(materialCont);
     setmaterial(material);
-    setseasonCont(seasonCont);
     setseason(season);
     setDialogContent(`${content2} ${Title}`);
     setDialogTitle(`${content2} ${Title}`);
@@ -257,7 +226,6 @@ const handleSubmit = () => {
         seterrorTransportion(true);
     }
      else {
-        setIsSubmitted(true);
         handlePopOpen();
         handleCloseCloth();
     }
@@ -453,14 +421,12 @@ const applyFilters = () => {
                 >
                   <Typography
                     variant="body2"
-                    onClick={() => setVal(parseInt(cloth.quantitydonated))}
                     sx={{ cursor: "pointer" }}
                   >
                     {MIN}
                   </Typography>
                   <Typography
                     variant="body2"
-                    onClick={() => setVal(parseInt(cloth.quantitydonated))}
                     sx={{ cursor: "pointer" }}
                   >
                     {parseFloat(cloth.quantity)}

@@ -7,11 +7,9 @@ import {
   Typography,
   Button,
 } from "@mui/material";
-import ChatBot from "react-simple-chatbot";
 import Trackpopup from "../../common/Trackpopup"; // Import the Trackpopup component
 
 const TrackCard = ({ Med }) => {
-  const [showChatbot, setShowChatbot] = useState(false);
   const [showTrackPopup, setShowTrackPopup] = useState(false); // State to control Trackpopup visibility
 
   const handleDriverChatButtonClick = () => {
@@ -95,20 +93,7 @@ const TrackCard = ({ Med }) => {
         </CardContent>
       </Card>
       {/* Trackpopup component */}
-      // TrackCard component
       {showTrackPopup && <Trackpopup handleClose={handleCloseTrackPopup} />}
-      <style>{`
-        .rsc-header {
-          background-color: #fd580b !important;
-        }
-      `}</style>
-      <style>
-        {`
-          .rsc-cs-close-button {
-            background-color: #fd580b !important;
-          }
-        `}
-      </style>
     </Grid>
   );
 };

@@ -1,5 +1,4 @@
 import * as React from "react";
-import Admintitle from "./Admintitle";
 import List from "@mui/material/List";
 import ListItem from "@mui/material/ListItem";
 import ListItemText from "@mui/material/ListItemText";
@@ -26,7 +25,6 @@ import Resala from "./Images/Resala.jpeg";
 import Resalaloc from "./Images/resalaloc.png";
 import Elkher from "./Images/elkher.jpg";
 import Elkherloc from "./Images/elkherloc.png";
-import CloudDownloadIcon from "@mui/icons-material/CloudDownload";
 import {NavbarAdmin} from './NavbarAdmin';
 
 export const Pending_accounts = () => {
@@ -95,7 +93,7 @@ export const Pending_accounts = () => {
       fieldOfWork: "Teacher",
       details:
         "Name: Ahmed Saleh---Gender: Male<br/>Email: ahmed@gmail.com---Job: Teacher",
-      coverSrc: "/static/images/avatar/${item.id}.jpg",    },
+    },
     {
       id: 8,
       organization: "Khaled Amr",
@@ -103,7 +101,7 @@ export const Pending_accounts = () => {
       fieldOfWork: "Doctor",
       details:
         "Name: Khaled Amr---Gender: Male<br/>Email: khaled@gmail.com---Job: Doctor",
-      coverSrc: "/static/images/avatar/${item.id}.jpg",    },
+    },
     {
       id: 9,
       organization: "Sarrah El Gazzar",
@@ -111,7 +109,7 @@ export const Pending_accounts = () => {
       fieldOfWork: "Doctor",
       details:
         "Name: Sarrah El Gazzar---Gender: Female<br/>Email: sarrah@gmail.com---Job: Doctor",
-      coverSrc: "/static/images/avatar/${item.id}.jpg",    },
+    },
     {
       id: 10,
       organization: "Mohamed Walid",
@@ -119,7 +117,7 @@ export const Pending_accounts = () => {
       fieldOfWork: "Doctor",
       details:
         "Name: Mohamed Walid---Gender: Male<br/>Email: Mohamed@gmail.com---Job: Doctor",
-      coverSrc: "/static/images/avatar/${item.id}.jpg",    },
+    },
     {
       id: 11,
       organization: "Shahd Mohamed",
@@ -127,7 +125,7 @@ export const Pending_accounts = () => {
       fieldOfWork: "Doctor",
       details:
         "Name: Shahd Mohamed---Gender: Female<br/>Email: shahd@gmail.com---Job: Doctor",
-      coverSrc: "/static/images/avatar/${item.id}.jpg",    },
+    },
     {
       id: 12,
       organization: "Ali Hani",
@@ -135,7 +133,7 @@ export const Pending_accounts = () => {
       fieldOfWork: "Teacher",
       details:
         "Name: Ali Hani---Gender: Male<br/>Email: ali@gmail.com---Job: Teacher",
-      coverSrc: "/static/images/avatar/${item.id}.jpg",    },
+    },
   ]);
 
   const [selectedOrganization, setSelectedOrganization] = React.useState(""); // State for selected organization
@@ -186,7 +184,6 @@ export const Pending_accounts = () => {
   return (
     <div><NavbarAdmin/>
     <div>
-      {/* <Admintitle titleText="Pending Accounts" /> */}
 
       <List sx={{ width: "100%", bgcolor: "background.paper" }}>
         {items.map((item, index) => (

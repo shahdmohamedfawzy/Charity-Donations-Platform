@@ -1,5 +1,4 @@
 import React, { useState } from "react";
-import background from "./Images/backgroundImg.jpg";
 import ViewCarouselIcon from "@mui/icons-material/ViewCarousel";
 import ManageSearchIcon from "@mui/icons-material/ManageSearch";
 import AddToPhotosIcon from "@mui/icons-material/AddToPhotos";
@@ -30,7 +29,7 @@ export const LandpageDonor = () => {
       {
         icon: <ViewCarouselIcon sx={{ fontSize: 40 }} />,
         text: "Manage Account",
-        link:'/category'
+        link:'/RegularProfile'
       },
   ];
   const [startIndex, setStartIndex] = useState(0);
@@ -141,9 +140,9 @@ export const LandpageDonor = () => {
       <div className="home-buttons-container">
       <button className="button-slider" style={{ width: '60px', fontSize: '30px', marginRight: '15px' }} onClick={handlePrev}>{'<'}</button>
       <div className={`buttons-wrapper ${transitionDirection}`}   >
-      {buttons.slice(startIndex, startIndex + 3).map((button, index) => (
-                        <Link to={button.link} style={{ marginRight: '15px' }}>
-                            <button key={index} className="home-button">
+      {buttons.slice(startIndex, startIndex + 3).map((button) => (
+                        <Link key={button.text} to={button.link} style={{ marginRight: '15px' }}>
+                            <button className="home-button">
                                 <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
                                     <div style={{ fontSize: '24px', marginBottom: '10px' }}>{button.icon}</div>
                                     <div>{button.text}</div>

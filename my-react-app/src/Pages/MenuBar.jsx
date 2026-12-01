@@ -1,56 +1,50 @@
 import React, { useState } from "react";
 import MenuIcon from '@mui/icons-material/Menu';
 import PersonRoundedIcon from '@mui/icons-material/PersonRounded';
-import { useNavigate} from 'react-router-dom';
-import {ViewAllRequests} from "./ViewAllRequests";
-import {SelectCategory} from "./SelectCategory";
-import {RegisteredOrg} from "./RegisteredOrg";
-import {Track} from "./Track";
-import { Button } from "@mui/material";
-export const MenuBar = () => {
-    const [showMenu, setShowMenu] = useState(false);
-    const navigate = useNavigate();
-    const toggleMenu = () => {
-      setShowMenu(!showMenu);
-    };
-    const handleClick = (text) => {
-      if (text === 'View All Donation Requests') {
-        navigate('/allrequests');
-      }
-      if(text=='Choose Donation Category'){
-        navigate('/category');
-      }
-      if(text=='View Registered Organization'){
-        navigate('/registeredOrg');
-      }
-      if(text=='Track Donation Orders'){
-        navigate('/tracking');
-      }
-      if(text=='View Profile'){
-        navigate('/tracking');
-      }
-      
-    }
-    return (
-      
-      <div>
-        <button className= "button-org" style={{marginLeft:'10px'}}  onClick={toggleMenu}><MenuIcon/> </button>
-        {showMenu && (
-          <div className="Menu">
-            <ul>
-              <li>
-                <button className="menuB" style={{ display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center', marginTop:'0px' }}>
-                <PersonRoundedIcon style={{ fontSize: 50 }} />
-                <button onClick={() => handleClick('View Profile')} style={{}}>View Profile</button> {/* Text appears under the icon */}</button>
-                    </li>  
-               <li><button onClick={() => handleClick('View All Donation Requests')} className="menuB"> View All Donation Requests</button></li>
-              <li> <button onClick={() => handleClick('Choose Donation Category')}className="menuB">Choose Donation Category</button></li>
-              <li> <button onClick={() => handleClick('View Registered Organization')} className="menuB">View Registered Organization</button> </li>
-              <li><button onClick={() => handleClick('Track Donation Orders')} className="menuB">Track Donation Orders</button></li>
-            </ul>
-          </div>
-        )}
-      </div>
+import { useNavigate } from 'react-router-dom';
+import { getProfilePath, getUserType } from '../session';
 
-    );
-  };
+const LINKS = [
+  { text: 'View All Donation Requests', path: '/allrequests' },
+  { text: 'Choose Donation Category', path: '/category' },
+  { text: 'View Registered Organization', path: '/registeredOrg' },
+  { text: 'Track Donation Orders', path: '/tracking' },
+];
+
+const ROLE_LINKS = {
+  teacher: [{ text: 'View Teaching Lessons Requests', path: '/teaching' }],
+  doctor: [{ text: 'View Medical Appointments Requests', path: '/appointments' }],
+};
+
+export const MenuBar = () => {
+  const [showMenu, setShowMenu] = useState(false);
+  const navigate = useNavigate();
+  const links = [...LINKS, ...(ROLE_LINKS[getUserType()] || [])];
+
+  return (
+    <div>
+      <button className="button-org" aria-label="Menu" style={{ marginLeft: '10px' }} onClick={() => setShowMenu(!showMenu)}><MenuIcon /> </button>
+      {showMenu && (
+        <div className="Menu">
+          <ul>
+            <li>
+              <button
+                className="menuB"
+                style={{ display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center', marginTop: '0px' }}
+                onClick={() => navigate(getProfilePath())}
+              >
+                <PersonRoundedIcon style={{ fontSize: 50 }} />
+                <span>View Profile</span>
+              </button>
+            </li>
+            {links.map(({ text, path }) => (
+              <li key={path}>
+                <button onClick={() => navigate(path)} className="menuB">{text}</button>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+    </div>
+  );
+};

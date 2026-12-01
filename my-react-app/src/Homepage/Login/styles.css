@@ -7,16 +7,6 @@
     font-family: 'Montserrat', sans-serif;
 }
 
-/* .BackImg {
-    position: relative;
-    width: 100%;
-    height: 100vh;
-    background-size: cover;
-    background-repeat: no-repeat;
-    background-position: center;
-    background-image: url("C:/Users/ASUS/Desktop/Project se/The-Deciders/frontend/my-react-app/public/Images/backgroundImg.jpg");
-}  */
-
 .BackImg::after {
     content: '';
     position: absolute;
@@ -43,13 +33,6 @@
     flex-direction: column;
     
 }
-
-/* .body::after {
-    content: '';
-    position: absolute;
-    height: 4000px;
-    background-color: rgba(52, 28, 13, 0.55);
-}  */
 
 .container{
     background-color: #fff;
@@ -262,9 +245,6 @@
     transform: translateX(200%);
 }
 
-/* .RegButton{
-    display: flex;
-} */
 .RegButton button {
    margin: 15px; /* Add space between the buttons */
 }

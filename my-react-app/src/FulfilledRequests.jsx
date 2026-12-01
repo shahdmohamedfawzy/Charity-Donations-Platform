@@ -1,33 +1,12 @@
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 import Panel from './AppBar';
 
-import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
 import CardMedia from "@mui/material/CardMedia";
-import {
-  TextField,
-  Card,
-  CardContent,
-  Typography,
-  Grid,
-  Button,
-  Dialog,
-  DialogContent,
-} from "@mui/material";
-import SearchIcon from "@mui/icons-material/Search";
-import { DemoContainer } from "@mui/x-date-pickers/internals/demo";
-import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
-import { DateTimePicker } from "@mui/x-date-pickers/DateTimePicker";
-import { renderTimeViewClock } from "@mui/x-date-pickers/timeViewRenderers";
+import { Card, CardContent, Grid, Dialog, DialogContent } from "@mui/material";
 import "./App.css";
 import bmw from "./Images/bmw.jpg";
-import book from "./Images/Book.jpeg";
-import syr from "./Images/Syringe.jpg";
-import mal from "./Images/maloox.jpg";
 import shirt from "./Images/shirt.jpg";
-import football from "./Images/football.jpg";
-import bread from "./Images/Bread.jpeg";
 import  Panadol from './Images/panadol.jpg';
-import medapp from './Images/MedApp.jpg';
 import Sama3a from './Images/sama3at2.jpg';
 import Pants from './Images/IMG10.jpg';
 import Session from './Images/Session.jpeg';
@@ -224,8 +203,6 @@ const FulFilledRequests = () => {
   const [toyQuantity, setToyQuantity] = useState("");
 
 
-  const[teacherDetails,setTeacher]=useState(false);
-  const[doctorDetails,setDoctor]=useState(false);
 
   // Clothes category states
   const [clothesType, setClothesType] = useState("");
@@ -235,8 +212,6 @@ const FulFilledRequests = () => {
   const [clothesAgeRange, setClothesAgeRange] = useState("");
   const [clothesMaterial, setClothesMaterial] = useState("");
   const [clothesQuantity, setClothesQuantity] = useState("");
-  // Assuming shirt is an imported image
-  const [clothesPicture, setClothesPicture] = useState("");
 
   const [showSchoolSupplies, setShowSchoolSupplies] = useState(false);
   const [showMedicalDevice, setShowMedicalDevice] = useState(false);
@@ -246,24 +221,17 @@ const FulFilledRequests = () => {
   const [toyCategory, setToyCategory] = useState("");
   const [toyGender, setToyGender] = useState("");
   const [toyAge, setToyAge] = useState("");
-  // Assuming bmw is an imported image
-  const [toyPicture, setToyPicture] = useState("");
   
 
   // Food category states
   const [foodType, setFoodType] = useState("");
   const [foodItem, setFoodItem] = useState("");
   const [foodQuantity, setFoodQuantity] = useState("");
-  // Assuming bread is an imported image
-  const [foodPicture, setFoodPicture] = useState("");
 
   // Medication category states
-  const [medicationType, setMedicationType] = useState("");
   const [medicationUse, setMedicationUse] = useState("");
   const [medicationName, setMedicationName] = useState("");
   const [medicationQuantity, setMedicationQuantity] = useState("");
-  // Assuming mal is an imported image
-  const [medicationPicture, setMedicationPicture] = useState("");
 
   // Books category states
   const [bookTitle, setBookTitle] = useState("");
@@ -272,8 +240,6 @@ const FulFilledRequests = () => {
   const [bookEdition, setBookEdition] = useState("");
   const [bookSummary, setBookSummary] = useState("");
   const [bookQuantity, setBookQuantity] = useState("");
-  // Assuming book is an imported image
-  const [bookPicture, setBookPicture] = useState("");
 
   //school supplies
   // School Supplies category states
@@ -281,12 +247,9 @@ const FulFilledRequests = () => {
   const [supplyQuantity, setSupplyQuantity] = useState("");
 
   // Medical Equipment category states
-  const [equipmentType, setEquipmentType] = useState("");
   const [equipmentUse, setEquipmentUse] = useState("");
   const [equipmentName, setEquipmentName] = useState("");
   const [equipmentQuantity, setEquipmentQuantity] = useState("");
-  // Assuming syr is an imported image
-  const [equipmentPicture, setEquipmentPicture] = useState("");
 
   //medical devices
   // Medical Devices category states
@@ -307,12 +270,6 @@ const FulFilledRequests = () => {
   const [appointmentAddress, setAppointmentAddress] = useState("");
   const [googleMapsLink, setGoogleMapsLink] = useState("");
 
-  // Sports Toys category states
-  const [sportsToyCategory, setSportsToyCategory] = useState("");
-  const [sportsToyGender, setSportsToyGender] = useState("");
-  const [sportsToyAge, setSportsToyAge] = useState("");
-  // Assuming football is an imported image
-  const [sportsToyPicture, setSportsToyPicture] = useState("");
 
   // Blood Donation category states
   const [bloodDonationName, setBloodDonationName] = useState("");
@@ -347,6 +304,7 @@ const FulFilledRequests = () => {
     setShowMedicalEquipment(false);
     setShowSchoolSession(false);
     setShowBloodDonation(false);
+    setShowSchoolSupplies(false);
     setShowMedicalDevice(false);
     setShowMedicalAppointment(false);
 
@@ -359,23 +317,18 @@ const FulFilledRequests = () => {
     setClothesAgeRange("");
     setClothesMaterial("");
     setClothesQuantity("");
-    setClothesPicture("");
 
     setToyCategory("");
     setToyGender("");
     setToyAge("");
-    setToyPicture("");
 
     setFoodType("");
     setFoodItem("");
     setFoodQuantity("");
-    setFoodPicture("");
 
-    setMedicationType("");
     setMedicationUse("");
     setMedicationName("");
     setMedicationQuantity("");
-    setMedicationPicture("");
 
     setBookTitle("");
     setBookAuthor("");
@@ -383,18 +336,11 @@ const FulFilledRequests = () => {
     setBookEdition("");
     setBookSummary("");
     setBookQuantity("");
-    setBookPicture("");
 
-    setEquipmentType("");
     setEquipmentUse("");
     setEquipmentName("");
     setEquipmentQuantity("");
-    setEquipmentPicture("");
 
-    setSportsToyCategory("");
-    setSportsToyGender("");
-    setSportsToyAge("");
-    setSportsToyPicture("");
 
     setBloodDonationName("");
     setBloodDonationType("");
@@ -422,14 +368,12 @@ const FulFilledRequests = () => {
         setClothesAgeRange(item.ageRange);
         setClothesMaterial(item.material);
         setClothesQuantity(item.quantity);
-        setClothesPicture(item.picture);
         break;
       case "Toys":
         setShowToys(true);
         setToyCategory(item.ToyCategory);
         setToyGender(item.gender);
         setToyAge(item.age);
-        setToyPicture(item.picture);
         setToyQuantity(item.quantity);
         break;
       case "Food":
@@ -437,30 +381,24 @@ const FulFilledRequests = () => {
         setFoodType(item.type);
         setFoodItem(item.item);
         setFoodQuantity(item.quantity);
-        setFoodPicture(item.picture);
         break;
       case "Medical":
         if (item.type === "Medication") {
           setShowMedication(true);
-          setMedicationType(item.type);
           setMedicationUse(item.use);
           setMedicationName(item.name);
           setMedicationQuantity(item.quantity);
-          setMedicationPicture(item.picture);
         } else if (item.type === "Equipment") {
           setShowMedicalEquipment(true);
-          setEquipmentType(item.type);
           setEquipmentUse(item.use);
           setEquipmentName(item.name);
           setEquipmentQuantity(item.quantity);
-          setEquipmentPicture(item.picture);
         } else if (item.type === "Device") {
           setShowMedicalDevice(true);
           // Set state variables for medical devices
           setDeviceType(item.deviceType);
           setDeviceUse(item.use);
           setDeviceQuantity(item.quantity);
-          setEquipmentPicture(item.picture);
         } else if (item.type === "Appointment") {
           setShowMedicalAppointment(true);
           // Set state variables for medical appointment
@@ -485,7 +423,6 @@ const FulFilledRequests = () => {
           setBookEdition(item.edition);
           setBookSummary(item.summary);
           setBookQuantity(item.quantity);
-          setBookPicture(item.picture);
         } else if (item.SchoolCategory === "Session") {
           setShowSchoolSession(true);
           setSessionSubject(item.subj);
@@ -493,10 +430,10 @@ const FulFilledRequests = () => {
           setSessionGov(item.gov);
           setSessionStudents(item.nStudents);
           setSessionGmLink(item.gmLink);
-        } else if (item.SchoolCategory === "Supplies") {
+        } else if (item.SchoolCategory === "School supplies") {
           setShowSchoolSupplies(true);
           // Set state variables for school supplies
-          setSupplyItem(item.item);
+          setSupplyItem(item.title);
           setSupplyQuantity(item.quantity);
         }
         break;
@@ -530,7 +467,7 @@ const FulFilledRequests = () => {
     <div style={{ marginTop: "20px", marginLeft: "40px" }}>
       <Grid container spacing={2} justifyContent="center">
         {initialData.map((item) => (
-          item.quantity === item.donated ? (
+          parseFloat(item.donated) >= parseFloat(item.quantity) ? (
             <div key={item.id}>
               <Grid item xs={12} sm={6} md={4} key={item.id}>
             <div style={{ position: "relative" }}>

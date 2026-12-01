@@ -203,65 +203,6 @@ export const orgList4=[
 
 
 
-export const dataList = [
-  {
-    id: 1,
-    title: 'Stethoscope',
-    type: 'Medical Equipments',
-    cuisine: 'Measuring body heartbeat',
-    use:'Measuring body heartbeat',
-    coverSrc: '/images/sama3at2.jpg',
-  },
-  {
-    id: 2,
-    title: 'Syringe',
-    type: 'Medical Equipments',
-    cuisine: 'Giving Injections',
-    use: 'Giving Injections',
-    coverSrc: '/images/siringe.jpg',
-  },
-  {
-    id: 3,
-    title: 'Thermometer',
-    type: 'Medical Devices',
-    cuisine: 'Measuring body temperature',
-    use: 'Measuring body temperature',
-    coverSrc: '/images/thermometer2.jpg',
-  },
-  {
-    id: 4,
-    title: 'Blood pressure cuff',
-    type: 'Medical Devices',
-    cuisine: 'Measuring body blood pressure',
-    use: 'Measuring body blood pressure',
-    coverSrc: '/images/bloodpressure.jpg',
-  },
-  {
-    id: 5,
-    title: 'Panadol',
-    type: 'Medications',
-    cuisine: 'Antipyretics',
-    use:'Headache and Fever',
-    coverSrc: '/images/panadol.jpg',
-  },
-  {
-    id: 6,
-    title: 'Aspirin',
-    type: 'Medications',
-    cuisine: 'Anticoagulant',
-    use:'Preventing blood clots',
-    coverSrc: '/images/aspirin.jpg',
-  },
-  {
-    id: 7,
-    title: 'Maalox',
-    type: 'Medications',
-    cuisine: 'Antacids',
-    use:'Neutriliizing Acidity',
-    coverSrc: '/images/maloox.jpg',
-  },
- 
-];
 export const dataList2 = [
   {
     id: 1,

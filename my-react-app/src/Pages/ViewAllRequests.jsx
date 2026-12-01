@@ -11,7 +11,6 @@ import Glue from './Images/gluestick.jpg';
 import GermanBook from './Images/Germanbook.png';
 import FrenchBook from './Images/frenchbook.jpg';
 import EnglishBook from './Images/englishbook.png';
-import SchoolBags from './Images/schoolbags.jpeg';
 import Apple from './Images/Apples.png';
 import Carrot from './Images/Carrot.png';
 import Andalusia from './Images/AndalusiaImg.jpg';
@@ -554,7 +553,6 @@ export const ViewAllRequests = () => {
     const [filter, setFilter] = useState('');    
     const [openBook,setopenBook]=useState(false);
     const [openmedical,setopenmedical]=useState(false);
-    const [openblood,setopenblood]=useState(false);
     const [openbloodInfo,setopenbloodInfo]=useState(false);
     const [filterDataFood,setFilterDataFood]=useState(initialDatafood);
     const[openInfo,setOpenInfo]=useState(false);
@@ -566,9 +564,6 @@ export const ViewAllRequests = () => {
     const [quantityDonated, setQuantityDonated] = useState(1);
     const [quantity, setQuantity] = useState(1);
     const [itemQuantity, setItemQuantity] = useState('');
-    const [val, setVal] = useState(1);
-    const [isSubmitted, setIsSubmitted] = useState(false);
-    const [finalValueChange, setFinalValueChange] = useState(0);
     const [noResults, setNoResults] = useState(false);
     const [filteredDataBooks, setFilteredDataBooks] = useState(initialDataBooks);
     const [filteredDataStationery, setFilteredDataStationery] = useState(initialDataStationery);
@@ -577,10 +572,6 @@ export const ViewAllRequests = () => {
     const [PopOpen, setPopOpen] = useState(false);
     const [Lang, setLang] = useState('');
     const [Author, setAuthor] = useState('');
-    const [TypeMed, setTypeMed] = useState('');
-    const [UseMed, setUseMed] = useState('');
-    const [UsemedCont, setUsemedCont] = useState('');
-    const [TypemedCont, setTypemedCont] = useState('');
     const [NamePatCont, setNamePatCont] = useState('');
     const [hospitalname, sethospitalname] = useState('');
     const [hospitalAddressCont, sethospitalAddressCont] = useState('');
@@ -600,8 +591,6 @@ export const ViewAllRequests = () => {
     const [EditionCont, setEditionCont] = useState('');
     const [SummaryCont, setSummaryCont] = useState('');
     const [transportion, setTransportion] = React.useState('');
-    const [showTransportation, setShowTransportation] = React.useState(false); 
-    const [error, setError] = React.useState(false); 
     const[errorCont,setErrorCont]=useState('');
     const [ChooseDateandTime, setChooseDateandTime] = useState(false);    
     const [ChooseTransportion, setChooseTransportion] = useState(false); 
@@ -617,10 +606,8 @@ export const ViewAllRequests = () => {
     const [TypeCCont, setTypeCCont] = useState('');
     const [TypeC, setTypeC] = useState('');
     const [TypeT, setTypeT] = useState('');
-    const [TypeseasonCont, setseasonCont] = useState('');
     const [season, setseason] = useState('');
     const[subcategory,setsubcategory]= useState('');
-    const [TypematerialCont, setmaterialCont] = useState('');
     const [material, setmaterial] = useState('');
     const [opentoys,setopentoys]=useState(false);
     const [filterDataToys, setFilterDataToys] = useState(initialDataToys);
@@ -644,9 +631,6 @@ export const ViewAllRequests = () => {
     const handleCloseFood = () => {
         setOpenFood(false);
     };
-    const handleCloseBlood = () => {
-        setopenblood(false);
-    };
     const handleCloseBloodInfo = () => {
         setopenbloodInfo(false);
     };
@@ -668,7 +652,6 @@ export const ViewAllRequests = () => {
             seterrorTransportion(true);
         }
          else {
-            setIsSubmitted(true);
             handlePopupOpen();
             handleCloseBook();
             handleCloseFood();
@@ -686,18 +669,9 @@ export const ViewAllRequests = () => {
         setPopOpen(false);
       };
     const handleChange = (event) => {
-        handleFinalValueChange();
         setTransportion(event.target.value);
-        setError(false); 
     };
 
-    const handleFinalValueChange = () => {
-        if (isSubmitted) {
-            setFinalValueChange(quantityDonated + quantity);
-        } else {
-            setFinalValueChange(quantityDonated);
-        }
-    };
     const handleDecrement = () => {
         setErrorCont('');
         if (quantity > 1) {
@@ -779,9 +753,7 @@ export const ViewAllRequests = () => {
         setageCont(ageCont);
         setgender(gender);
         setgenderCont(genderCont);
-        setmaterialCont(materialCont);
         setmaterial(material);
-        setseasonCont(seasonCont);
         setseason(season);
         setDialogContent(`${content2} ${Title}`);
         setDialogTitle(`${content2} ${Title}`);
@@ -829,6 +801,7 @@ export const ViewAllRequests = () => {
         setDialogTitle(Title);
         setDialogContent(`${content2}${Title}`);
         setopenmedical(true);
+        setItemQuantity('');
         seterrorDate(true);
         seterrorTransportion(true);
         setChooseDateandTime(false);
@@ -841,7 +814,6 @@ export const ViewAllRequests = () => {
     const handleOpenBlood=()=>{
         setQuantity(1);
         handlePopupOpen();
-        handleCloseBlood();
     };
     const handleOpenBook = (content1, content2, itemName, maxQuantity, itemQuantity, quantityDonated) => {
         setDialogTitle(`${content2} ${itemName}`);
@@ -849,6 +821,8 @@ export const ViewAllRequests = () => {
         setopenBook(true);
         seterrorDate(true);
         seterrorTransportion(true);
+        setChooseDateandTime(false);
+        setChooseTransportion(false);
         setTransportion('');
         setMaxQuantity(maxQuantity);
         setQuantity(1);
@@ -903,12 +877,13 @@ export const ViewAllRequests = () => {
         setQuantityDonated(quantityDonated);
     };
     useEffect(() => {
-        if (filteredDataBooks.length === 0 && filteredDataStationery.length === 0 && filterDataFood.length===0 && filterDataMedical===0 && filterDataBlood===0) {
+        const lists = [filteredDataBooks, filteredDataStationery, filterDataFood, filterDataMedical, filterDataBlood, filterDataCloth, filterDataToys];
+        if (lists.every((list) => list.length === 0)) {
             setNoResults(true);
         } else {
             setNoResults(false);
         }
-    }, [filteredDataBooks, filteredDataStationery,filterDataFood,filterDataMedical,filterDataBlood]);
+    }, [filteredDataBooks, filteredDataStationery, filterDataFood, filterDataMedical, filterDataBlood, filterDataCloth, filterDataToys]);
     return(
         <div><Navbar/>
         <LocalizationProvider dateAdapter={AdapterDayjs}>    
@@ -985,14 +960,12 @@ export const ViewAllRequests = () => {
                         <Box sx={{ display: 'flex', justifyContent: 'space-between', alignContent: 'center' }}>
                             <Typography
                                 variant="body2"
-                                onClick={() => setVal(parseInt(toy.quantitydonated))}
                                 sx={{ cursor: 'pointer' }}
                             >
                                 {MIN}
                             </Typography>
                             <Typography
                                 variant="body2"
-                                onClick={() => setVal(parseInt(toy.quantitydonated))}
                                 sx={{ cursor: 'pointer' }}
                             >
                                 {parseFloat(toy.quantity)}{(toy.quantity).replace(/\d+/g, '')}
@@ -1240,14 +1213,12 @@ export const ViewAllRequests = () => {
                                         <Box sx={{ display: 'flex', justifyContent: 'space-between', alignContent: 'center' }}>
                                             <Typography
                                                 variant="body2"
-                                                onClick={() => setVal(parseInt(cloth.quantitydonated))}
                                                 sx={{ cursor: 'pointer' }}
                                             >
                                                 {MIN}
                                             </Typography>
                                             <Typography
                                                 variant="body2"
-                                                onClick={() => setVal(parseInt(cloth.quantitydonated))}
                                                 sx={{ cursor: 'pointer' }}
                                             >
                                                 {parseFloat(cloth.quantity)}{(cloth.quantity).replace(/\d+/g, '')}
@@ -1412,39 +1383,6 @@ export const ViewAllRequests = () => {
                             }}variant='contained' onClick={() => {handleCloseClothInfo();}}> Close</Button>
                         </DialogActions>
             </Dialog>
-            <Dialog
-      open={PopOpen}
-      fullWidth
-      maxWidth="sm"
-      classes={{ paper: "custom-dialog" }}
-      className="dialog"
-    >
-      <DialogTitle>Donation Successful!!</DialogTitle>
-      <DialogContent>
-        <div className="image-container">
-          {/* Smaller Image */}
-          <img
-            src="/images/gif/Done2.gif"
-            alt="Image"
-            className="popup-image"
-          />
-          {/* Centered text */}
-          <div className="thank-you-text">
-            <strong>Thank You for your generous donation!!</strong>
-          </div>
-        </div>
-      </DialogContent>
-      <DialogActions>
-        {/* Close button with orange background and white font color */}
-        <Button
-          onClick={handlePopupClose}
-          variant="contained"
-          style={{ backgroundColor: "#fd580b", color: "white" }}
-        >
-          Close
-        </Button>
-      </DialogActions>
-    </Dialog>
 
 
 
@@ -1526,143 +1464,6 @@ export const ViewAllRequests = () => {
                             }}variant='contained' onClick={() => {handleCloseBloodInfo();}}> Close</Button>
                         </DialogActions>
             </Dialog>
-            <Dialog open={openblood} fullWidth maxWidth="md">
-                    <DialogTitle>{dialogTitle}</DialogTitle>
-                    <DialogContent sx={{ display:'flex',alignItems:'center',marginRight:'16px'}}>
-                        <div sx={{ display: 'flex', alignItems: 'center' }}>
-                            <Grid container spacing={1} alignItems="center" > 
-                                <Grid item>
-                                <DialogContentText sx={{ marginRight: '16px' }}>{dialogContent}</DialogContentText></Grid>
-                                {showTransportation && (
-                        <div>
-                            <Grid container spacing={1}>
-                                <Grid item>
-                                <DemoContainer components={['DateTimePicker', 'DateTimePicker']}>
-                                    <DateTimePicker  error={error}
-                                    label="Select pickup date and time"
-                                    viewRenderers={{
-                                        hours: renderTimeViewClock,
-                                        minutes: renderTimeViewClock,
-                                        seconds: renderTimeViewClock,
-                                    }}
-                                    />
-                                     <FormControl fullWidth error={error} sx={{ width: '100%', mt: 1 }}> 
-                                        <InputLabel id="demo-simple-select-label">Choose  transportation type</InputLabel>
-                                        <Select
-                                            labelId="demo-simple-select-label"
-                                            id="demo-simple-select"
-                                            value={transportion}
-                                            onChange={handleChange}>
-                                            <MenuItem value="">Select Transportation</MenuItem>
-                                            <MenuItem value={10}>Truck</MenuItem>
-                                            <MenuItem value={20}>Car</MenuItem>
-                                            <MenuItem value={30}>Motorcycle</MenuItem>
-                                        </Select>
-                                        {error && <Typography variant="caption" color="error">You must choose one from the list</Typography>} {/* Display error message */}
-                                    </FormControl>  
-                                </DemoContainer>
-                                </Grid>
-                            </Grid>
-                        </div>
-                    )}
-                                <Grid item>
-                                        <Button variant="contained"
-                                            sx={{
-                                                maxWidth: '15px',
-                                                minWidth: '15px',
-                                                borderRadius: '2px',
-                                                backgroundColor: '#fd580b',
-                                                color: 'white',
-                                                '&:hover': {
-                                                    backgroundColor: '#ff6e40',
-                                                }
-                                            }}
-                                            onClick={handleDecrement}>-</Button>
-                                    </Grid>
-                                    <Grid item>
-                                        <div sx={{ maxWidth: '20px', minWidth: '20px' }}>{quantity}</div>
-                                    </Grid>
-                                    <Grid item>
-                                        <Button variant="contained"
-                                            sx={{
-                                                maxWidth: '15px',
-                                                minWidth: '15px',
-                                                borderRadius: '2px',
-                                                backgroundColor: '#fd580b',
-                                                color: 'white',
-                                                '&:hover': {
-                                                    backgroundColor: '#ff6e40',
-                                                }
-                                            }}
-                                            onClick={handleIncrement}>+</Button>
-                                    </Grid>
-                                    {errorCont && <Typography variant="caption" color="error">{errorCont}</Typography>}
-
-                            </Grid> 
-                            {<span>Quantity to be donate = {quantity }</span>}
-                        </div>
-                    </DialogContent>
-                    <DialogActions>
-                    <form>
-                        <Button sx={{
-                                borderRadius: '2px',
-                                backgroundColor: '#fd580b',
-                                color: 'white',
-                                '&:hover': {
-                                    backgroundColor: '#ff6e40',
-                                }
-                            }} variant='contained' onClick={() => {
-                                handleSubmit();
-                                handlePopupOpen();
-                                handleCloseBlood();
-                            }}>
-                                Submit
-                        </Button>
-                    </form> 
-                    <DialogActions>
-                            <Button sx={{borderRadius: '2px',
-                            backgroundColor: '#fd580b',
-                            color: 'white',
-                            '&:hover': {
-                                backgroundColor: '#ff6e40',
-                            }
-                            }}variant='contained' onClick={() => {handleCloseBlood();}}> Close</Button>
-                        </DialogActions>
-                </DialogActions>
-                </Dialog>
-                <Dialog
-      open={PopOpen}
-      fullWidth
-      maxWidth="sm"
-      classes={{ paper: "custom-dialog" }}
-      className="dialog"
-    >
-      <DialogTitle>Donation Successful!!</DialogTitle>
-      <DialogContent>
-        <div className="image-container">
-          {/* Smaller Image */}
-          <img
-            src="/images/gif/Done2.gif"
-            alt="Image"
-            className="popup-image"
-          />
-          {/* Centered text */}
-          <div className="thank-you-text">
-            <strong>Thank You for your generous donation!!</strong>
-          </div>
-        </div>
-      </DialogContent>
-      <DialogActions>
-        {/* Close button with orange background and white font color */}
-        <Button
-          onClick={handlePopupClose}
-          variant="contained"
-          style={{ backgroundColor: "#fd580b", color: "white" }}
-        >
-          Close
-        </Button>
-      </DialogActions>
-    </Dialog>
             </Grid>
             {/* filteration for book */}
             <Grid container spacing={2} justifyContent="center">
@@ -1717,14 +1518,12 @@ export const ViewAllRequests = () => {
                                     <Box sx={{ display: 'flex', justifyContent: 'space-between', alignContent: 'center' }}>
                                         <Typography
                                             variant="body2"
-                                            onClick={() => setVal(parseInt(book.quantitydonated))}
                                             sx={{ cursor: 'pointer' }}
                                         >
                                             {MIN}
                                         </Typography>
                                         <Typography
                                             variant="body2"
-                                            onClick={() => setVal(parseInt(book.quantitydonated))}
                                             sx={{ cursor: 'pointer' }}
                                         >
                                             {parseFloat(book.quantity)}{(book.quantity).replace(/\d+/g, '')}
@@ -1886,39 +1685,6 @@ export const ViewAllRequests = () => {
                         </DialogActions>
                 </DialogActions>
                 </Dialog>
-                <Dialog
-      open={PopOpen}
-      fullWidth
-      maxWidth="sm"
-      classes={{ paper: "custom-dialog" }}
-      className="dialog"
-    >
-      <DialogTitle>Donation Successful!!</DialogTitle>
-      <DialogContent>
-        <div className="image-container">
-          {/* Smaller Image */}
-          <img
-            src="/images/gif/Done2.gif"
-            alt="Image"
-            className="popup-image"
-          />
-          {/* Centered text */}
-          <div className="thank-you-text">
-            <strong>Thank You for your generous donation!!</strong>
-          </div>
-        </div>
-      </DialogContent>
-      <DialogActions>
-        {/* Close button with orange background and white font color */}
-        <Button
-          onClick={handlePopupClose}
-          variant="contained"
-          style={{ backgroundColor: "#fd580b", color: "white" }}
-        >
-          Close
-        </Button>
-      </DialogActions>
-    </Dialog>
 {/* filteration for food  */}
 {filterDataFood.map(food => (
                     <Grid item xs={12} sm={6} md={4} key={food.id}>
@@ -1970,14 +1736,12 @@ export const ViewAllRequests = () => {
                                     <Box sx={{ display: 'flex', justifyContent: 'space-between', alignContent: 'center' }}>
                                         <Typography
                                                 variant="body2"
-                                                onClick={() => setVal(parseInt(food.quantitydonated))}
                                                 sx={{ cursor: 'pointer' }}
                                             >
                                                 {MIN}
                                             </Typography>
                                             <Typography
                                                 variant="body2"
-                                                onClick={() => setVal(parseInt(food.quantitydonated))}
                                                 sx={{ cursor: 'pointer' }}
                                             >
                                                 {parseFloat(food.quantity)}{(food.quantity).replace(/\d+/g, '')}
@@ -2102,39 +1866,6 @@ export const ViewAllRequests = () => {
                         </DialogActions> 
                 </DialogActions>
             </Dialog>
-            <Dialog
-      open={PopOpen}
-      fullWidth
-      maxWidth="sm"
-      classes={{ paper: "custom-dialog" }}
-      className="dialog"
-    >
-      <DialogTitle>Donation Successful!!</DialogTitle>
-      <DialogContent>
-        <div className="image-container">
-          {/* Smaller Image */}
-          <img
-            src="/images/gif/Done2.gif"
-            alt="Image"
-            className="popup-image"
-          />
-          {/* Centered text */}
-          <div className="thank-you-text">
-            <strong>Thank You for your generous donation!!</strong>
-          </div>
-        </div>
-      </DialogContent>
-      <DialogActions>
-        {/* Close button with orange background and white font color */}
-        <Button
-          onClick={handlePopupClose}
-          variant="contained"
-          style={{ backgroundColor: "#fd580b", color: "white" }}
-        >
-          Close
-        </Button>
-      </DialogActions>
-    </Dialog>
 {/* filteration of Medicial */}
 {filterDataMedical.map(Med => (
                     <Grid item xs={12} sm={6} md={4} key={Med.id}>
@@ -2190,14 +1921,12 @@ export const ViewAllRequests = () => {
                                     <Box sx={{ display: 'flex', justifyContent: 'space-between', alignContent: 'center' }}>
                                         <Typography
                                                 variant="body2"
-                                                onClick={() => setVal(parseInt(Med.quantitydonated))}
                                                 sx={{ cursor: 'pointer' }}
                                             >
                                                 {MIN}
                                             </Typography>
                                             <Typography
                                                 variant="body2"
-                                                onClick={() => setVal(parseInt(Med.quantitydonated))}
                                                 sx={{ cursor: 'pointer' }}
                                             >
                                                 {parseFloat(Med.quantity)}{(Med.quantity).replace(/\d+/g, '')}
@@ -2322,39 +2051,6 @@ export const ViewAllRequests = () => {
                 </DialogActions>
             </Dialog>
            
-            <Dialog
-      open={PopOpen}
-      fullWidth
-      maxWidth="sm"
-      classes={{ paper: "custom-dialog" }}
-      className="dialog"
-    >
-      <DialogTitle>Donation Successful!!</DialogTitle>
-      <DialogContent>
-        <div className="image-container">
-          {/* Smaller Image */}
-          <img
-            src="/images/gif/Done2.gif"
-            alt="Image"
-            className="popup-image"
-          />
-          {/* Centered text */}
-          <div className="thank-you-text">
-            <strong>Thank You for your generous donation!!</strong>
-          </div>
-        </div>
-      </DialogContent>
-      <DialogActions>
-        {/* Close button with orange background and white font color */}
-        <Button
-          onClick={handlePopupClose}
-          variant="contained"
-          style={{ backgroundColor: "#fd580b", color: "white" }}
-        >
-          Close
-        </Button>
-      </DialogActions>
-    </Dialog>
 {/* filteration of stationery components  */}
 
                 {filteredDataStationery.map(stationery => (
@@ -2407,14 +2103,12 @@ export const ViewAllRequests = () => {
                                     <Box sx={{ display: 'flex', justifyContent: 'space-between', alignContent: 'center' }}>
                                         <Typography
                                                 variant="body2"
-                                                onClick={() => setVal(parseInt(stationery.quantitydonated))}
                                                 sx={{ cursor: 'pointer' }}
                                             >
                                                 {MIN}
                                             </Typography>
                                             <Typography
                                                 variant="body2"
-                                                onClick={() => setVal(parseInt(stationery.quantitydonated))}
                                                 sx={{ cursor: 'pointer' }}
                                             >
                                                 {parseFloat(stationery.quantity)}{(stationery.quantity).replace(/\d+/g, '')}
@@ -2540,39 +2234,6 @@ export const ViewAllRequests = () => {
                         </DialogActions> 
                 </DialogActions>
             </Dialog>
-            <Dialog
-      open={PopOpen}
-      fullWidth
-      maxWidth="sm"
-      classes={{ paper: "custom-dialog" }}
-      className="dialog"
-    >
-      <DialogTitle>Donation Successful!!</DialogTitle>
-      <DialogContent>
-        <div className="image-container">
-          {/* Smaller Image */}
-          <img
-            src="/images/gif/Done2.gif"
-            alt="Image"
-            className="popup-image"
-          />
-          {/* Centered text */}
-          <div className="thank-you-text">
-            <strong>Thank You for your generous donation!!</strong>
-          </div>
-        </div>
-      </DialogContent>
-      <DialogActions>
-        {/* Close button with orange background and white font color */}
-        <Button
-          onClick={handlePopupClose}
-          variant="contained"
-          style={{ backgroundColor: "#fd580b", color: "white" }}
-        >
-          Close
-        </Button>
-      </DialogActions>
-    </Dialog>
             <div style={{ display: 'flex', justifyContent: 'center' }}>
             {noResults && <img src={NoResultsGIF} alt="No Results"style={{ width: '100%', maxWidth: '500px' }} />}            
             </div>

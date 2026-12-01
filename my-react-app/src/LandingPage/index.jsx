@@ -1,28 +1,22 @@
 import React from 'react';
-import { makeStyles } from '@material-ui/core/styles';
-import { CssBaseline } from '@material-ui/core';
+import { CssBaseline } from '@mui/material';
 import Header from './Components/Header';
 import PlaceToVist from './Components/PlaceToVist';
 
+const rootStyle = {
+  minHeight: '100vh',
+  lineHeight: 1.43,
+  backgroundImage: `url(${process.env.PUBLIC_URL}/images/landingpage3.jpg)`,
+  backgroundRepeat: 'no-repeat',
+  backgroundSize: 'cover',
+};
 
-const useStyles = makeStyles((theme) => ({
-  root: {
-    minHeight: '100vh',
-    backgroundImage: `url(${process.env.PUBLIC_URL + './images/landingpage3.jpg'})`,
-    backgroundRepeat: 'no-repeat',
-    backgroundSize: 'cover',
-  },
-}));
-
-export const LandingPage=()=> {
-  const classes = useStyles();
-  return (
-    <div className="App">
-      <div className={classes.root}>
-        <CssBaseline />
-         <Header />
-        <PlaceToVist /> 
-      </div>
+export const LandingPage = () => (
+  <div className="App">
+    <div style={rootStyle}>
+      <CssBaseline />
+      <Header />
+      <PlaceToVist />
     </div>
-  );
-}
+  </div>
+);
