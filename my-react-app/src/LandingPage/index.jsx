@@ -6,7 +6,7 @@ import PlaceToVist from './Components/PlaceToVist';
 const rootStyle = {
   minHeight: '100vh',
   lineHeight: 1.43,
-  backgroundImage: `url(${process.env.PUBLIC_URL}/images/landingpage3.jpg)`,
+  backgroundImage: `url(${process.env.PUBLIC_URL}/images/landingpage3.webp)`,
   backgroundRepeat: 'no-repeat',
   backgroundSize: 'cover',
 };

@@ -1,0 +1,21 @@
+.volunteer-details {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.volunteer-details p {
+  font-size: 20px;
+  margin: 20px 0 8px;
+}
+
+.volunteer-details input:not([type='file']) {
+  background-color: #eee;
+  border: none;
+  margin: 8px 0;
+  padding: 10px 15px;
+  font-size: 13px;
+  border-radius: 8px;
+  width: 100%;
+  outline: none;
+}
