@@ -1,76 +1,44 @@
-import './App.css'
-import React from 'react';
-import {DoctorProfile} from './Pages/DoctorProfile';
-import {RegularProfile} from './Pages/RegularProfile';
-import { Routes, Route } from 'react-router-dom';
-import { SelectCategory } from "./Pages/SelectCategory";
-import {Requestsoffood} from "./Pages/Requestsoffood";
-import {RequestsofCloth} from "./Pages/RequestofCloth";
-import {RequestsofToys} from "./Pages/RequestofToys";
-import {Teaching} from "./Pages/Teaching";
-import {Medicalappointments} from "./Pages/Medicalappointments";
-import {MedicalSupplies} from "./Pages/MedicalSupplies";
-import {RegisteredOrg} from "./Pages/RegisteredOrg";
-import {Track} from "./Pages/Track";
-import {BloodDonations} from "./Pages/BloodDonations";
-import {ViewAllRequests} from "./Pages/ViewAllRequests";
-import {LandpageDonor} from "./Pages/LandpageDonor";
-import {LandpageTeacher} from "./Pages/LandpageTeacher";
-import {LandpageDoctor} from "./Pages/LandpageDoctor";
-import {RequestsofSchoolsupplies} from "./Pages/RequestsofSchoolsupplies";
-import {AdminLand}from "./Pages/Admin pages/AdminLand";
-import {Manage_requests}from "./Pages/Admin pages/Manage_requests";
-import {Pending_accounts}from "./Pages/Admin pages/Pending_accounts";
-import {Registered_users}from "./Pages/Admin pages/Registered_users";
-import {Account}from "./Pages/Admin pages/Account";
-import {Login}from "./Homepage/Login";
-    import PostForm from './PostForm';
-    import AccountDetails from './AccountDetails';
-    import ManageRequests from './ManageRequests';
-    import FulFilledRequests from './FulfilledRequests';
-    import OrgHomePage from './OrgHomePage';
-    import TrackOrg from './TrackPostRequests';
-import {LandingPage}from "./LandingPage";
-function App() {
-    return(
-       <div>
-             
-         <Routes>
-           <Route path="/allrequests" element={<ViewAllRequests />} />
-           <Route path="/category" element={<SelectCategory />} />
-           <Route path="/registeredOrg" element={<RegisteredOrg />} />
-           <Route path="/tracking" element={<Track />} />
-           <Route path="/landpageDonor" element={<LandpageDonor />} />
-           <Route path="/LandpageDoctor" element={<LandpageDoctor />} />
-           <Route path="/landpageteacher" element={<LandpageTeacher />} />
-           <Route path="/teaching" element={<Teaching />} />
-           <Route path="/appointments" element={<Medicalappointments />} />
-           <Route path="/food" element={<Requestsoffood />} />
-           <Route path="/schoolsupplies" element={<RequestsofSchoolsupplies />} />
-           <Route path="/cloth" element={<RequestsofCloth/>} />
-           <Route path="/toy" element={<RequestsofToys/>} />
-           <Route path="/medical" element={< MedicalSupplies/>} />
-           <Route path="/blood" element={<BloodDonations />} />
-            <Route path="/Pending_accounts" element={< Pending_accounts/>} />
-            <Route path="/Manage_requests" element={<Manage_requests/>} />
-            <Route path="/Account" element={< Account/>} />
-            <Route path="/Registered_users" element={<Registered_users/>} />
-            <Route path="/AdminLand" element={<AdminLand/>} />
-            <Route path="/Login" element={<Login/>} />
-            <Route path="/" element={<LandingPage/>} />
-            <Route path='/OrgHome' element={<OrgHomePage />} />
+import React, { lazy } from 'react';
+import { Route, Routes } from 'react-router-dom';
+import ProtectedRoute from './auth/ProtectedRoute';
+import { ROLE_PATHS } from './auth/roles';
+import PageLoader from './components/common/PageLoader';
+import { LandingPage } from './LandingPage';
+import { PROTECTED_ROUTES } from './routes';
 
-        <Route path='/PostForm' element={<PostForm />} />
-        <Route path='/AccountDetails' element={<AccountDetails />} />
-        <Route path='/ManageRequests' element={<ManageRequests />} />
-        <Route path='/FulfilledRequests' element={<FulFilledRequests />} />
-        <Route path='/TrackOrg' element={<TrackOrg />} />
-        <Route path='/DoctorProfile' element={<DoctorProfile />} />
-        <Route path='/RegularProfile' element={<RegularProfile />} />
+const Login = lazy(() => import('./Homepage/Login').then((module) => ({ default: module.Login })));
+const HomePage = lazy(() => import('./Pages/HomePage'));
 
-          </Routes>
-       </div>
-    );
+// Each ProtectedRoute has a key so page state never carries over between pages.
+export default function App() {
+  return (
+    <Routes>
+      <Route path="/" element={<LandingPage />} />
+      <Route path="/Login" element={<PageLoader><Login /></PageLoader>} />
+
+      {Object.entries(ROLE_PATHS).map(([role, { home }]) => (
+        <Route
+          key={home}
+          path={home}
+          element={
+            <ProtectedRoute key={home} onlyRole={role}>
+              <HomePage role={role} />
+            </ProtectedRoute>
+          }
+        />
+      ))}
+
+      {PROTECTED_ROUTES.map(({ path, permission, element }) => (
+        <Route
+          key={path}
+          path={path}
+          element={
+            <ProtectedRoute key={path} permission={permission}>
+              {element}
+            </ProtectedRoute>
+          }
+        />
+      ))}
+    </Routes>
+  );
 }
-
-export default App;

@@ -6,10 +6,11 @@ import GoogleIcon from '@mui/icons-material/Google';
 import GitHubIcon from '@mui/icons-material/GitHub';
 import LinkedInIcon from '@mui/icons-material/LinkedIn';
 import './styles.css';
-import UploadButton from './UploadButton';
-import UploadLocation from './UploadLocation';
-import PopupTeach from './PopupTeach';
-import PopupDoc from './PopupDoc';
+import AddLocationIcon from '@mui/icons-material/AddLocation';
+import { ROLE_PATHS } from '../../auth/roles';
+import { logIn } from '../../auth/session';
+import UploadButton from '../../components/common/UploadButton';
+import VolunteerDetails from './VolunteerDetails';
 import Button from "@mui/material/Button";
 import { useNavigate } from 'react-router-dom';
 
@@ -129,40 +130,13 @@ export const Login=()=> {
       };
 
 
-      function handleSignIn(e){
-        let em=email;
-        let pas=password;
-
-        if(em.trim()==="donor@gmail.com" && pas.trim()==="1"){
-            localStorage.setItem("userType","regular");
-            navigate("/landpageDonor");
-
-
-        }else if(em.trim()==="teacher@gmail.com" && pas.trim()==="1"){
-            localStorage.setItem("userType","teacher");
-            navigate("/landpageteacher");
-
-
-        }else if(em.trim()==="doctor@gmail.com" && pas.trim()==="1"){
-            localStorage.setItem("userType","doctor");
-            navigate("/LandpageDoctor");
-
-
-        }else if(em.trim()==="admin@gmail.com" && pas.trim()==="1"){
-            localStorage.setItem("userType","admin");
-            navigate("/AdminLand");
-
-
-        }else if(em.trim()==="org@gmail.com" && pas.trim()==="1"){
-            localStorage.setItem("userType","org");
-            navigate("/OrgHome");
-
-
-        }else{
+      function handleSignIn(){
+        const role = logIn(email, password);
+        if (role) {
+            navigate(ROLE_PATHS[role].home);
+        } else {
             setLoginError("Incorrect email or password.");
         }
-
-
       }
 
       const isButtonDisabled1 = !!!(
@@ -199,7 +173,7 @@ export const Login=()=> {
         <div style={rootStyle} id="header">
         <div className='body'>
             <div className='BackImg' /> 
-            <div className="container" id="container">
+            <div className="login-container" id="container">
                 {isDonor && (
                     <div className="form-container sign-up">
                         
@@ -222,16 +196,7 @@ export const Login=()=> {
                                     <option value="doctor">Doctor</option>
                                 </select>
                             </div>
-                            {volunteerRole === 'doctor' && (
-                                <div>
-                                   <PopupDoc/>
-                                </div>
-                            )}
-                            {volunteerRole === 'teacher' && (
-                                <div>
-                                    <PopupTeach/>
-                                </div>
-                            )}
+                            <VolunteerDetails key={volunteerRole} role={volunteerRole} />
                                 <Button disabled={isButtonDisabled1}>Sign Up</Button>
                         </form>
                         
@@ -262,7 +227,7 @@ relevant initiatives, expanding our outreach and impact.
                             <input type="text" placeholder="Organization Address" value={address} onChange={handleaddressChange}/>
                             <input type="text" placeholder="Organization Area" value={area} onChange={handleareaChange}/>
                              <input type="text" placeholder="Governorate" value={gov} onChange={handlegovChange}/>
-                             <div className="OrgBut" ><UploadLocation/><UploadButton style={{ marginRight: '40px' }} /></div>
+                             <div className="OrgBut" ><UploadButton label="Set location" icon={<AddLocationIcon />} /> <UploadButton /></div>
                              
                              <Button disabled={isButtonDisabled2}>Sign Up</Button>
                              
