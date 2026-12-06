@@ -1,6 +1,6 @@
 import React from 'react';
-import FormPanel from '../components/layout/FormPanel';
-import ChangePasswordForm from '../components/profile/ChangePasswordForm';
+import FormPanel from '../../shared/form-panel/form-panel.component';
+import ChangePasswordForm from '../../shared/change-password-form/change-password-form.component';
 
 export default function AdminAccount() {
   return (

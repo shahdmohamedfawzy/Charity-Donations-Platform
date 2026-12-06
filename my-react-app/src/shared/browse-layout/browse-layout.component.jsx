@@ -1,6 +1,6 @@
 import React from 'react';
 import SearchIcon from '@mui/icons-material/Search';
-import './BrowseLayout.css';
+import './browse-layout.component.css';
 
 // A search bar, an optional filter sidebar, and the results.
 export default function BrowseLayout({ search, onSearch, placeholder, sidebar, children }) {

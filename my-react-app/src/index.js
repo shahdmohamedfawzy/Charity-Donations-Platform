@@ -1,8 +1,8 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
-import './index.css';
-import App from './App';
-import reportWebVitals from './reportWebVitals';
+import './styles.css';
+import App from './app/app.component';
+import reportWebVitals from './report-web-vitals';
 import { BrowserRouter as Router } from 'react-router-dom';
 
 

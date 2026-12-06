@@ -1,14 +1,14 @@
 import React, { useState } from 'react';
 import { Grid } from '@mui/material';
-import { can } from '../../auth/roles';
-import { getRole } from '../../auth/session';
-import { PillButton } from '../common/Buttons';
-import DetailLines from '../common/DetailLines';
-import EmptyView from '../common/EmptyView';
-import { DetailsDialog, ImageDialog, ScheduleDialog, SuccessDialog } from '../dialogs';
-import DonationProgress from './DonationProgress';
-import ItemCard from './ItemCard';
-import { getDetails, REQUEST_TYPES } from './requestTypes';
+import { can } from '../../services/role-matrix.service';
+import { getRole } from '../../services/authentication.service';
+import { PillButton } from '../buttons/buttons.component';
+import DetailLines from '../detail-lines/detail-lines.component';
+import EmptyView from '../empty-view/empty-view.component';
+import { DetailsDialog, ImageDialog, ScheduleDialog, SuccessDialog } from '../dialogs/dialogs.component';
+import DonationProgress from '../donation-progress/donation-progress.component';
+import ItemCard from '../item-card/item-card.component';
+import { getDetails, REQUEST_TYPES } from '../../models/request-types.model';
 
 const NO_DIALOG = { name: null, item: null };
 

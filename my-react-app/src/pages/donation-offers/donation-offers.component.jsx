@@ -1,10 +1,10 @@
 import React, { useState } from 'react';
 import { Typography } from '@mui/material';
-import { ActionList, ActionListItem } from '../components/common/ActionList';
-import { PillButton } from '../components/common/Buttons';
-import { MessageDialog, ScheduleDialog } from '../components/dialogs';
-import PostDetailsDialog from '../components/posts/PostDetailsDialog';
-import { donationOffers } from '../data/posts';
+import { ActionList, ActionListItem } from '../../shared/action-list/action-list.component';
+import { PillButton } from '../../shared/buttons/buttons.component';
+import { MessageDialog, ScheduleDialog } from '../../shared/dialogs/dialogs.component';
+import PostDetailsDialog from '../../shared/post-details-dialog/post-details-dialog.component';
+import { donationOffers } from '../../data/posts';
 
 // Offers start without a status, become "accepted", then "scheduled" once a drop-off time is set.
 export default function DonationOffers() {

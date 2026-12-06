@@ -1,6 +1,6 @@
 import React from 'react';
 import { MenuItem, Stack, TextField } from '@mui/material';
-import { isBlank, isInvalid } from './postTypes';
+import { isBlank, isInvalid } from '../../models/post-types.model';
 
 // The inputs for one kind of post. Keeps a post's current value as an option even if it is
 // not in the usual list, so editing never loses it.

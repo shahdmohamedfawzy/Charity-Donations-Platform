@@ -1,7 +1,7 @@
 import React from 'react';
 import { CssBaseline } from '@mui/material';
-import Header from './Components/Header';
-import PlaceToVist from './Components/PlaceToVist';
+import Header from './landing-header/landing-header.component';
+import PlaceToVist from './place-to-visit/place-to-visit.component';
 
 const rootStyle = {
   minHeight: '100vh',

@@ -1,13 +1,13 @@
 import React from 'react';
 import { Box, ButtonBase, Typography } from '@mui/material';
 import { useNavigate } from 'react-router-dom';
-import blood from '../assets/images/blooddonation.png';
-import clothes from '../assets/images/clothdonation (2).webp';
-import food from '../assets/images/fooddonation.webp';
-import medical from '../assets/images/medicaldonation.webp';
-import school from '../assets/images/schoolsuppliesdonation.webp';
-import toys from '../assets/images/toysdonation.webp';
-import { BRAND_COLOR } from '../components/common/Buttons';
+import blood from '../../assets/images/blooddonation.png';
+import clothes from '../../assets/images/clothdonation (2).webp';
+import food from '../../assets/images/fooddonation.webp';
+import medical from '../../assets/images/medicaldonation.webp';
+import school from '../../assets/images/schoolsuppliesdonation.webp';
+import toys from '../../assets/images/toysdonation.webp';
+import { BRAND_COLOR } from '../../shared/buttons/buttons.component';
 
 const CATEGORIES = [
   { label: 'Medical donations', path: '/medical', image: medical },

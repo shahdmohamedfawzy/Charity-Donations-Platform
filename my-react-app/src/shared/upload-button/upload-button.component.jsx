@@ -1,7 +1,7 @@
 import React from 'react';
 import CloudUploadIcon from '@mui/icons-material/CloudUpload';
 import { styled } from '@mui/material/styles';
-import { SolidButton } from './Buttons';
+import { SolidButton } from '../buttons/buttons.component';
 
 const HiddenInput = styled('input')({
   clipPath: 'inset(50%)',

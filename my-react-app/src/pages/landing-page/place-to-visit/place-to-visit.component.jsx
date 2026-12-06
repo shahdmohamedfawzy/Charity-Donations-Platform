@@ -1,5 +1,5 @@
 import React from 'react';
-import NormalCard from './NormalCard';
+import NormalCard from '../normal-card/normal-card.component';
 
 export default function PlaceToVist() {
   return (

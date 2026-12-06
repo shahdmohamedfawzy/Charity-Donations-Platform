@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
-import { PillButton } from '../components/common/Buttons';
-import PostGrid from '../components/posts/PostGrid';
-import { posts as samplePosts } from '../data/posts';
+import { PillButton } from '../../shared/buttons/buttons.component';
+import PostGrid from '../../shared/post-grid/post-grid.component';
+import { posts as samplePosts } from '../../data/posts';
 
 export default function ManagePosts() {
   const [posts, setPosts] = useState(samplePosts);

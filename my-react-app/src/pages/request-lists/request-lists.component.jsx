@@ -1,5 +1,5 @@
 import React from 'react';
-import RequestBrowser from '../components/requests/RequestBrowser';
+import RequestBrowser from '../../shared/request-browser/request-browser.component';
 import {
   allRequests,
   bloodRequests,
@@ -8,8 +8,8 @@ import {
   medicalRequests,
   schoolRequests,
   toyRequests,
-} from '../data/donationRequests';
-import { appointmentRequests, organizations, teachingRequests } from '../data/volunteerRequests';
+} from '../../data/donation-requests';
+import { appointmentRequests, organizations, teachingRequests } from '../../data/volunteer-requests';
 
 const GOVERNORATE = { key: 'governorate', label: 'Governorate' };
 const AREA = { key: 'area', label: 'Area' };

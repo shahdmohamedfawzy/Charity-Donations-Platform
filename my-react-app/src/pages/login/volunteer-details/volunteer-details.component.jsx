@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
 import { Button } from '@mui/material';
-import UploadButton from '../../components/common/UploadButton';
-import { BaseDialog } from '../../components/dialogs';
-import './VolunteerDetails.css';
+import UploadButton from '../../../shared/upload-button/upload-button.component';
+import { BaseDialog } from '../../../shared/dialogs/dialogs.component';
+import './volunteer-details.component.css';
 
 // The extra questions for each volunteer role
 const SECTIONS = {

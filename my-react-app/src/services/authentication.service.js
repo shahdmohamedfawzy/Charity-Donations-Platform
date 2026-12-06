@@ -1,4 +1,4 @@
-import { isRole, ROLES } from './roles';
+import { isRole, ROLES } from './role-matrix.service';
 
 // NOTE: this is a demo. The role lives in the browser, where anyone can edit it, so
 // these checks shape the UI but do not protect data. Real protection needs a server.

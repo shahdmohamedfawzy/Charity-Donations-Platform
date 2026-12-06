@@ -1,9 +1,9 @@
 import React from 'react';
-import DetailLines from '../common/DetailLines';
-import BaseDialog from './BaseDialog';
+import DetailLines from '../detail-lines/detail-lines.component';
+import BaseDialog from '../base-dialog/base-dialog.component';
 
-export { default as BaseDialog } from './BaseDialog';
-export { default as ScheduleDialog } from './ScheduleDialog';
+export { default as BaseDialog } from '../base-dialog/base-dialog.component';
+export { default as ScheduleDialog } from '../schedule-dialog/schedule-dialog.component';
 
 export const MessageDialog = ({ title, message, onClose }) => (
   <BaseDialog title={title} onClose={onClose} closeLabel="OK" maxWidth="xs">{message}</BaseDialog>

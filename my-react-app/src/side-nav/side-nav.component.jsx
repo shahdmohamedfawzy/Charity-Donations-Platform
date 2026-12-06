@@ -2,8 +2,8 @@ import React, { useState } from 'react';
 import MenuIcon from '@mui/icons-material/Menu';
 import PersonRoundedIcon from '@mui/icons-material/PersonRounded';
 import { useNavigate } from 'react-router-dom';
-import { ROLE_PATHS } from '../../auth/roles';
-import { getNavItems } from '../../routes';
+import { ROLE_PATHS } from '../services/role-matrix.service';
+import { getNavItems } from '../app/app.routes';
 
 const profileButtonStyle = { display: 'flex', flexDirection: 'column', alignItems: 'center' };
 

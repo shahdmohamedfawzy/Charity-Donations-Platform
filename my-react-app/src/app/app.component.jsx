@@ -1,13 +1,13 @@
 import React, { lazy } from 'react';
 import { Route, Routes } from 'react-router-dom';
-import ProtectedRoute from './auth/ProtectedRoute';
-import { ROLE_PATHS } from './auth/roles';
-import PageLoader from './components/common/PageLoader';
-import { LandingPage } from './LandingPage';
-import { PROTECTED_ROUTES } from './routes';
+import ProtectedRoute from '../guards/protected-route.guard';
+import { ROLE_PATHS } from '../services/role-matrix.service';
+import PageLoader from '../shared/page-loader/page-loader.component';
+import { LandingPage } from '../pages/landing-page/landing-page.component';
+import { PROTECTED_ROUTES } from './app.routes';
 
-const Login = lazy(() => import('./Homepage/Login').then((module) => ({ default: module.Login })));
-const HomePage = lazy(() => import('./Pages/HomePage'));
+const Login = lazy(() => import('../pages/login/login.component').then((module) => ({ default: module.Login })));
+const HomePage = lazy(() => import('../home-page/home-page.component'));
 
 // Each ProtectedRoute has a key so page state never carries over between pages.
 export default function App() {

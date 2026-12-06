@@ -1,5 +1,5 @@
 // Sample requests for things people can donate.
-// `kind` matches an entry in components/requests/requestTypes.js.
+// `kind` matches an entry in models/request-types.model.js.
 import andalusia from '../assets/images/AndalusiaImg.jpg';
 import andalusiaMap from '../assets/images/Andalusia.webp';
 import apple from '../assets/images/Apples.webp';

@@ -1,13 +1,13 @@
 import React, { useState } from 'react';
 import { Grid } from '@mui/material';
-import { PillButton } from '../components/common/Buttons';
-import DetailLines from '../components/common/DetailLines';
-import EmptyView from '../components/common/EmptyView';
-import { MessageDialog, ScheduleDialog } from '../components/dialogs';
-import { useItemFilters } from '../components/filters/useItemFilters';
-import BrowseLayout from '../components/layout/BrowseLayout';
-import ItemCard from '../components/requests/ItemCard';
-import { trackedDonations } from '../data/trackedDonations';
+import { PillButton } from '../../shared/buttons/buttons.component';
+import DetailLines from '../../shared/detail-lines/detail-lines.component';
+import EmptyView from '../../shared/empty-view/empty-view.component';
+import { MessageDialog, ScheduleDialog } from '../../shared/dialogs/dialogs.component';
+import { useItemFilters } from '../../shared/filter-panel/use-item-filters';
+import BrowseLayout from '../../shared/browse-layout/browse-layout.component';
+import ItemCard from '../../shared/item-card/item-card.component';
+import { trackedDonations } from '../../data/tracked-donations';
 
 export default function TrackDonations() {
   const { search, setSearch, results } = useItemFilters(trackedDonations, 'name');

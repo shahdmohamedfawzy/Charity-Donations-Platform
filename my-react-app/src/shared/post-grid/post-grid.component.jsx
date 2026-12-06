@@ -1,11 +1,11 @@
 import React, { useState } from 'react';
 import { Box, Grid } from '@mui/material';
-import { PillButton } from '../common/Buttons';
-import DetailLines from '../common/DetailLines';
-import EmptyView from '../common/EmptyView';
-import ItemCard from '../requests/ItemCard';
-import PostDetailsDialog from './PostDetailsDialog';
-import { formatQuantity, POST_TYPES } from './postTypes';
+import { PillButton } from '../buttons/buttons.component';
+import DetailLines from '../detail-lines/detail-lines.component';
+import EmptyView from '../empty-view/empty-view.component';
+import ItemCard from '../item-card/item-card.component';
+import PostDetailsDialog from '../post-details-dialog/post-details-dialog.component';
+import { formatQuantity, POST_TYPES } from '../../models/post-types.model';
 
 const getSummary = (post, showProgress) => {
   const { label, isVolunteering } = POST_TYPES[post.kind];

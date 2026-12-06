@@ -5,12 +5,12 @@ import FacebookIcon from '@mui/icons-material/Facebook';
 import GoogleIcon from '@mui/icons-material/Google';
 import GitHubIcon from '@mui/icons-material/GitHub';
 import LinkedInIcon from '@mui/icons-material/LinkedIn';
-import './styles.css';
+import './login.component.css';
 import AddLocationIcon from '@mui/icons-material/AddLocation';
-import { ROLE_PATHS } from '../../auth/roles';
-import { logIn } from '../../auth/session';
-import UploadButton from '../../components/common/UploadButton';
-import VolunteerDetails from './VolunteerDetails';
+import { ROLE_PATHS } from '../../services/role-matrix.service';
+import { logIn } from '../../services/authentication.service';
+import UploadButton from '../../shared/upload-button/upload-button.component';
+import VolunteerDetails from './volunteer-details/volunteer-details.component';
 import Button from "@mui/material/Button";
 import { useNavigate } from 'react-router-dom';
 

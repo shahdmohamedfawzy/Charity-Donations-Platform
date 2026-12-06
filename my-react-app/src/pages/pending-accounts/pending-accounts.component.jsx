@@ -1,9 +1,9 @@
 import React, { useState } from 'react';
-import { ActionList, ActionListItem } from '../components/common/ActionList';
-import { PillButton, SolidButton } from '../components/common/Buttons';
-import DetailLines from '../components/common/DetailLines';
-import { ImageDialog, MessageDialog } from '../components/dialogs';
-import { accounts as sampleAccounts } from '../data/accounts';
+import { ActionList, ActionListItem } from '../../shared/action-list/action-list.component';
+import { PillButton, SolidButton } from '../../shared/buttons/buttons.component';
+import DetailLines from '../../shared/detail-lines/detail-lines.component';
+import { ImageDialog, MessageDialog } from '../../shared/dialogs/dialogs.component';
+import { accounts as sampleAccounts } from '../../data/accounts';
 
 // Placeholder until applicants' documents are stored on a server
 const DOCUMENTS_URL = '/path/to/your/file.pdf';

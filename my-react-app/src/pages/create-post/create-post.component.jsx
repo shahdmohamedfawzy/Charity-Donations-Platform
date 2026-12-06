@@ -1,11 +1,11 @@
 import React, { useState } from 'react';
 import { Alert, MenuItem, Stack, TextField } from '@mui/material';
-import { SolidButton } from '../components/common/Buttons';
-import UploadButton from '../components/common/UploadButton';
-import { SuccessDialog } from '../components/dialogs';
-import FormPanel from '../components/layout/FormPanel';
-import PostFields from '../components/posts/PostFields';
-import { isInvalid, POST_CATEGORIES, POST_TYPES } from '../components/posts/postTypes';
+import { SolidButton } from '../../shared/buttons/buttons.component';
+import UploadButton from '../../shared/upload-button/upload-button.component';
+import { SuccessDialog } from '../../shared/dialogs/dialogs.component';
+import FormPanel from '../../shared/form-panel/form-panel.component';
+import PostFields from '../../shared/post-fields/post-fields.component';
+import { isInvalid, POST_CATEGORIES, POST_TYPES } from '../../models/post-types.model';
 
 export default function CreatePost() {
   const [category, setCategory] = useState('');

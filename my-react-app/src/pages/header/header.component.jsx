@@ -5,12 +5,12 @@ import MailIcon from '@mui/icons-material/Mail';
 import MoreIcon from '@mui/icons-material/MoreVert';
 import NotificationsIcon from '@mui/icons-material/Notifications';
 import { useNavigate } from 'react-router-dom';
-import { can, PERMISSIONS, ROLE_PATHS } from '../../auth/roles';
-import { logOut } from '../../auth/session';
+import { can, PERMISSIONS, ROLE_PATHS } from '../../services/role-matrix.service';
+import { logOut } from '../../services/authentication.service';
 import { donationOfferDonors, driverUpdates, messages } from '../../data/notifications';
-import { BRAND_COLOR } from '../common/Buttons';
-import { DonationOfferList, DriverUpdateList, MessageList } from './NotificationLists';
-import SideMenu from './SideMenu';
+import { BRAND_COLOR } from '../../shared/buttons/buttons.component';
+import { DonationOfferList, DriverUpdateList, MessageList } from './notification-lists.component';
+import SideMenu from '../../side-nav/side-nav.component';
 
 const PANELS = [
   { id: 'messages', label: 'Messages', permission: PERMISSIONS.READ_MESSAGES, Icon: MailIcon, count: messages.length, List: MessageList },

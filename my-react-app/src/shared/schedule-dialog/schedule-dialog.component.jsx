@@ -4,8 +4,8 @@ import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs';
 import { DateTimePicker } from '@mui/x-date-pickers/DateTimePicker';
 import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
 import { renderTimeViewClock } from '@mui/x-date-pickers/timeViewRenderers';
-import { SolidButton } from '../common/Buttons';
-import BaseDialog from './BaseDialog';
+import { SolidButton } from '../buttons/buttons.component';
+import BaseDialog from '../base-dialog/base-dialog.component';
 
 const TRANSPORT_OPTIONS = ['Truck', 'Car', 'Motorcycle'];
 const clockViews = { hours: renderTimeViewClock, minutes: renderTimeViewClock, seconds: renderTimeViewClock };

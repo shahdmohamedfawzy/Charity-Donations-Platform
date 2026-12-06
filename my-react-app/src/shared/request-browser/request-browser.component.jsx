@@ -1,8 +1,8 @@
 import React from 'react';
-import FilterPanel from '../filters/FilterPanel';
-import { useItemFilters } from '../filters/useItemFilters';
-import BrowseLayout from '../layout/BrowseLayout';
-import RequestGrid from './RequestGrid';
+import FilterPanel from '../filter-panel/filter-panel.component';
+import { useItemFilters } from '../filter-panel/use-item-filters';
+import BrowseLayout from '../browse-layout/browse-layout.component';
+import RequestGrid from '../request-grid/request-grid.component';
 
 // A full page for finding requests. `filterFields` is a list of { key, label }.
 export default function RequestBrowser({ items, searchKey, placeholder, filterFields, filterControl }) {

@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
-import { PillButton } from '../components/common/Buttons';
-import PostGrid from '../components/posts/PostGrid';
-import { isFulfilled } from '../components/posts/postTypes';
-import { posts as samplePosts } from '../data/posts';
+import { PillButton } from '../../shared/buttons/buttons.component';
+import PostGrid from '../../shared/post-grid/post-grid.component';
+import { isFulfilled } from '../../models/post-types.model';
+import { posts as samplePosts } from '../../data/posts';
 
 export default function FulfilledPosts() {
   const [posts, setPosts] = useState(() => samplePosts.filter(isFulfilled));

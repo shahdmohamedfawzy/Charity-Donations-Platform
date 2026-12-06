@@ -1,4 +1,4 @@
-import { PERMISSIONS } from '../../auth/roles';
+import { PERMISSIONS } from '../services/role-matrix.service';
 
 const DONATE = {
   label: 'Donate',

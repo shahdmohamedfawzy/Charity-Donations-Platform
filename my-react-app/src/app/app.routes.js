@@ -2,24 +2,24 @@ import React, { lazy } from 'react';
 import AddToPhotosIcon from '@mui/icons-material/AddToPhotos';
 import ManageSearchIcon from '@mui/icons-material/ManageSearch';
 import ViewCarouselIcon from '@mui/icons-material/ViewCarousel';
-import { can, PERMISSIONS as P } from './auth/roles';
+import { can, PERMISSIONS as P } from '../services/role-matrix.service';
 
 // Each page's code is downloaded the first time the page is opened.
-const AdminAccount = lazy(() => import('./Pages/AdminAccount'));
-const CreatePost = lazy(() => import('./Pages/CreatePost'));
-const DonationOffers = lazy(() => import('./Pages/DonationOffers'));
-const FulfilledPosts = lazy(() => import('./Pages/FulfilledPosts'));
-const ManagePosts = lazy(() => import('./Pages/ManagePosts'));
-const PendingAccounts = lazy(() => import('./Pages/PendingAccounts'));
-const Profile = lazy(() => import('./Pages/Profile'));
-const RegisteredUsers = lazy(() => import('./Pages/RegisteredUsers'));
-const ReviewPosts = lazy(() => import('./Pages/ReviewPosts'));
-const SelectCategory = lazy(() => import('./Pages/SelectCategory'));
-const TrackDonations = lazy(() => import('./Pages/TrackDonations'));
+const AdminAccount = lazy(() => import('../pages/admin-account/admin-account.component'));
+const CreatePost = lazy(() => import('../pages/create-post/create-post.component'));
+const DonationOffers = lazy(() => import('../pages/donation-offers/donation-offers.component'));
+const FulfilledPosts = lazy(() => import('../pages/fulfilled-posts/fulfilled-posts.component'));
+const ManagePosts = lazy(() => import('../pages/manage-posts/manage-posts.component'));
+const PendingAccounts = lazy(() => import('../pages/pending-accounts/pending-accounts.component'));
+const Profile = lazy(() => import('../pages/profile/profile.component'));
+const RegisteredUsers = lazy(() => import('../pages/registered-users/registered-users.component'));
+const ReviewPosts = lazy(() => import('../pages/review-posts/review-posts.component'));
+const SelectCategory = lazy(() => import('../pages/select-category/select-category.component'));
+const TrackDonations = lazy(() => import('../pages/track-donations/track-donations.component'));
 
 // These pages share one file, so they are downloaded together.
 const lazyRequestPage = (name) =>
-  lazy(() => import('./Pages/requestPages').then((pages) => ({ default: pages[name] })));
+  lazy(() => import('../pages/request-lists/request-lists.component').then((pages) => ({ default: pages[name] })));
 const AllRequests = lazyRequestPage('AllRequests');
 const Appointments = lazyRequestPage('Appointments');
 const BloodRequests = lazyRequestPage('BloodRequests');

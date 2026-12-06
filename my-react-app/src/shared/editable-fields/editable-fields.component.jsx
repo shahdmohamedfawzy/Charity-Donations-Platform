@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { IconButton, Stack, TextField } from '@mui/material';
 import CheckIcon from '@mui/icons-material/Check';
 import EditIcon from '@mui/icons-material/Edit';
-import { BRAND_COLOR } from '../common/Buttons';
+import { BRAND_COLOR } from '../buttons/buttons.component';
 
 // Profile fields that are edited one at a time.
 export default function EditableFields({ fields, values, onSave }) {

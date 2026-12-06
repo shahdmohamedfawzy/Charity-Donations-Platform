@@ -1,13 +1,13 @@
 import React, { useState } from 'react';
 import { Box } from '@mui/material';
-import { ActionList, ActionListItem } from '../components/common/ActionList';
-import { PillButton } from '../components/common/Buttons';
-import DetailLines from '../components/common/DetailLines';
-import { DetailsDialog, MessageDialog } from '../components/dialogs';
-import FilterPanel from '../components/filters/FilterPanel';
-import { useItemFilters } from '../components/filters/useItemFilters';
-import BrowseLayout from '../components/layout/BrowseLayout';
-import { accounts as sampleAccounts } from '../data/accounts';
+import { ActionList, ActionListItem } from '../../shared/action-list/action-list.component';
+import { PillButton } from '../../shared/buttons/buttons.component';
+import DetailLines from '../../shared/detail-lines/detail-lines.component';
+import { DetailsDialog, MessageDialog } from '../../shared/dialogs/dialogs.component';
+import FilterPanel from '../../shared/filter-panel/filter-panel.component';
+import { useItemFilters } from '../../shared/filter-panel/use-item-filters';
+import BrowseLayout from '../../shared/browse-layout/browse-layout.component';
+import { accounts as sampleAccounts } from '../../data/accounts';
 
 export default function RegisteredUsers() {
   const [accounts, setAccounts] = useState(sampleAccounts);

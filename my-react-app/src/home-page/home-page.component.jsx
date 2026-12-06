@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { getNavItems } from '../routes';
+import { getNavItems } from '../app/app.routes';
 
 const CARDS_PER_PAGE = 3;
 const TRANSITION_MS = 500;

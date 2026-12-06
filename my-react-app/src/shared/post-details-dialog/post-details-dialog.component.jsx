@@ -1,10 +1,10 @@
 import React, { useState } from 'react';
 import { Divider, Typography } from '@mui/material';
-import { SolidButton } from '../common/Buttons';
-import DetailLines from '../common/DetailLines';
-import { BaseDialog } from '../dialogs';
-import PostFields from './PostFields';
-import { getPostDetails, isInvalid, POST_TYPES } from './postTypes';
+import { SolidButton } from '../buttons/buttons.component';
+import DetailLines from '../detail-lines/detail-lines.component';
+import { BaseDialog } from '../dialogs/dialogs.component';
+import PostFields from '../post-fields/post-fields.component';
+import { getPostDetails, isInvalid, POST_TYPES } from '../../models/post-types.model';
 
 // Shows a post. Pass onSave to allow editing, or showVolunteer to include who took it.
 export default function PostDetailsDialog({ post, onSave, showVolunteer = false, onClose }) {

@@ -1,4 +1,4 @@
-// Sample posts created by organizations. `kind` matches an entry in components/posts/postTypes.js.
+// Sample posts created by organizations. `kind` matches an entry in models/post-types.model.js.
 import apples from '../assets/images/Apples.webp';
 import appointment from '../assets/images/MedApp.jpeg';
 import blood from '../assets/images/Blood.jpg';

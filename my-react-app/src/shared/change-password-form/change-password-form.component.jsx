@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Stack, TextField } from '@mui/material';
-import { SolidButton } from '../common/Buttons';
-import { MessageDialog } from '../dialogs';
+import { SolidButton } from '../buttons/buttons.component';
+import { MessageDialog } from '../dialogs/dialogs.component';
 
 const EMPTY = { current: '', next: '', confirm: '' };
 const FIELDS = [
